@@ -1,0 +1,32 @@
+{
+  "testedWidths": [
+    1920,
+    1440,
+    1024,
+    768,
+    390,
+    360
+  ],
+  "testedRoutesCount": 23,
+  "uniqueInternalLinksChecked": 71,
+  "externalLinksFound": [
+    "https://www.google.com/maps/search/?api=1&query=33+Ubi+Avenue+3+Vertex+Singapore+408868",
+    "https://www.linkedin.com/company/urmpl",
+    "tel:+6563231721"
+  ],
+  "deadLinks": [],
+  "seoAllValid": true,
+  "reducedMotionPassed": true,
+  "interactiveChecksPassed": false,
+  "issues": [
+    "[desktop-1440] /contact: Errors: Request failed: http://localhost:4178/assets/manrope-latin-800-normal-D2glaOFS.woff2 | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED | Request failed: http://localhost:4178/assets/inter-latin-500-normal-Cerq10X2.woff2 | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED | Request failed: http://localhost:4178/assets/inter-latin-400-normal-C38fXH4l.woff2 | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED | Request failed: http://localhost:4178/assets/manrope-latin-700-normal-Dm28137k.woff2 | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED | Request failed: http://localhost:4178/assets/inter-latin-600-normal-LgqL8muc.woff2 | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED | Request failed: http://localhost:4178/assets/inter-latin-700-normal-Yt3aPRUw.woff2 | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED | Request failed: http://localhost:4178/favicon.svg | Failed to load resource: net::ERR_NETWORK_CHANGED | Request failed: http://localhost:4178/assets/manrope-latin-800-normal-Cp0ZvM23.woff | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED | Request failed: http://localhost:4178/assets/manrope-latin-700-normal-CFx_F9Gr.woff | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED | Request failed: http://localhost:4178/assets/inter-latin-600-normal-CiBQ2DWP.woff | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED | Request failed: http://localhost:4178/assets/inter-latin-700-normal-BLAVimhd.woff | Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED"
+  ],
+  "perfSamples": [
+    {
+      "viewport": "desktop-1440",
+      "route": "/",
+      "loadMs": 1406,
+      "height": 9399
+    }
+  ]
+}
