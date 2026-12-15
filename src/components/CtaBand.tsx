@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, MapPin, Phone } from 'lucide-react';
 import { COMPANY } from '@/data/company';
 import { Reveal } from './Motion';
 
@@ -21,39 +21,40 @@ export function CtaBand({
   secondaryTo?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#102b46] py-16 md:py-20 text-white">
-      <img
-        src="/images/port-city-blue-hour-2000.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-20"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#0a1d31]/95 via-[#102b46]/90 to-[#102b46]/80"
-      />
-      <div className="container-corporate relative z-10">
-        <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-[640px]">
-            <p className="eyebrow eyebrow--light">{eyebrow}</p>
-            <h2 className="text-white">{title}</h2>
-            <p className="mt-3.5 text-[16px] leading-[1.68] text-[#c7d6e6]">{text}</p>
+    <section className="section-pad--tight border-t border-[#e5e9ee] bg-white">
+      <div className="container-corporate">
+        <Reveal className="grid grid-cols-1 gap-8 rounded-[8px] border border-[#dce5ef] bg-[#f6f9fc] p-7 md:p-10 lg:grid-cols-12 lg:items-center lg:px-12 lg:py-11">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">{eyebrow}</p>
+            <h2 className="text-[#102b46]">{title}</h2>
+            <p className="mt-3 max-w-[600px] text-[15.5px] leading-[1.68] text-[#495565]">
+              {text}
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link to={primaryTo} className="btn btn--primary">
-              {primaryLabel} <ArrowRight size={16} />
-            </Link>
-            <Link to={secondaryTo} className="btn btn--ghost-light">
-              {secondaryLabel}
-            </Link>
-            <a
-              href={COMPANY.phoneHref}
-              className="inline-flex items-center gap-2 px-3 py-2 text-[14px] font-semibold text-white/90 hover:text-white"
-            >
-              <Phone size={15} aria-hidden="true" />
-              {COMPANY.phone}
-            </a>
+
+          <div className="lg:col-span-5 flex flex-col gap-4 lg:items-end">
+            <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+              <Link to={primaryTo} className="btn btn--primary">
+                {primaryLabel} <ArrowRight size={16} />
+              </Link>
+              <Link to={secondaryTo} className="btn btn--outline">
+                {secondaryLabel}
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] text-[#495565] lg:justify-end">
+              <a
+                href={COMPANY.phoneHref}
+                className="inline-flex items-center gap-2 font-semibold text-[#102b46] hover:text-[#1765d1] transition-colors"
+              >
+                <Phone size={15} className="text-[#1765d1]" aria-hidden="true" />
+                <span className="tabular">{COMPANY.phone}</span>
+              </a>
+              <span className="inline-flex items-center gap-1.5 text-[#5c6672]">
+                <MapPin size={14} className="text-[#1765d1]" aria-hidden="true" />
+                <span>{COMPANY.city} Desk</span>
+              </span>
+            </div>
           </div>
         </Reveal>
       </div>
