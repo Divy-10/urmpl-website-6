@@ -8,8 +8,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0d2238] text-[#b8c8d8]">
-      <div className="container-corporate py-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
+    <footer className="border-t border-white/10 bg-[#0d2238] text-[#b8c8d8]">
+      <div className="container-corporate py-14 md:py-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
         {/* Brand column */}
         <div className="lg:col-span-4">
           <BrandLogo variant="light" />

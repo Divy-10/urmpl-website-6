@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Check, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Search } from 'lucide-react';
 import {
   PRODUCTS,
   VERTICALS,
@@ -34,7 +34,7 @@ function ProductCard({ product }: { product: Product }) {
         <img
           src={product.image.src}
           alt={product.image.alt}
-          decoding="async"
+          loading="eager"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {product.code && (
@@ -65,7 +65,7 @@ function ProductCard({ product }: { product: Product }) {
           </Link>
           <Link
             to={quoteHref}
-            className="rounded-[4px] border border-[#d6dfe8] px-3 py-1.5 text-[12.5px] font-semibold text-[#102b46] hover:border-[#1765d1] hover:bg-[#e8f0fb] hover:text-[#1765d1] transition-colors"
+            className="inline-flex min-h-[36px] items-center rounded-[4px] border border-[#d6dfe8] px-3 py-1.5 text-[12.5px] font-semibold text-[#102b46] hover:border-[#1765d1] hover:bg-[#e8f0fb] hover:text-[#1765d1] transition-colors"
           >
             Request Quote
           </Link>
@@ -149,7 +149,7 @@ export function ProductsIndex() {
                 role="tab"
                 aria-selected={categoryFilter === 'all'}
                 onClick={() => updateFilter('all')}
-                className={`rounded-[4px] border px-4 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
+                className={`min-h-[40px] rounded-[4px] border px-4 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
                   categoryFilter === 'all'
                     ? 'border-[#1765d1] bg-[#1765d1] text-white'
                     : 'border-[#d6dfe8] bg-white text-[#39424e] hover:border-[#1765d1]'
@@ -167,7 +167,7 @@ export function ProductsIndex() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => updateFilter(v.slug)}
-                    className={`rounded-[4px] border px-4 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[40px] rounded-[4px] border px-4 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
                       active
                         ? 'border-[#1765d1] bg-[#1765d1] text-white'
                         : 'border-[#d6dfe8] bg-white text-[#39424e] hover:border-[#1765d1]'
@@ -234,7 +234,7 @@ export function ProductsIndex() {
                     <img
                       src={v.image.src}
                       alt={v.image.alt}
-                      loading="lazy"
+                      loading="eager"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span
@@ -408,20 +408,28 @@ export function ProductDetail() {
       <section className="bg-[#f6f9fc] border-b border-[#e5e9ee] py-12 md:py-16">
         <div className="container-corporate">
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#5c6672] list-none p-0 m-0">
+            <ol className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-[#5c6672] list-none p-0 m-0">
               <li><Link to="/" className="hover:text-[#1765d1]">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><Link to="/products" className="hover:text-[#1765d1]">Products</Link></li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link to={`/products/${vertical.slug}`} className="hover:text-[#1765d1]">
-                  {vertical.name}
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-[#171b22] font-semibold">
-                {product.name}
-              </li>
+              {[
+                { label: 'Products', to: '/products' },
+                { label: vertical.name, to: `/products/${vertical.slug}` },
+                { label: product.name },
+              ].map((c, idx) => (
+                <Fragment key={c.label}>
+                  <ChevronRight size={14} aria-hidden="true" className="opacity-65" />
+                  <li>
+                    {c.to && idx < 2 ? (
+                      <Link to={c.to} className="hover:text-[#1765d1]">
+                        {c.label}
+                      </Link>
+                    ) : (
+                      <span aria-current="page" className="font-semibold text-[#171b22]">
+                        {c.label}
+                      </span>
+                    )}
+                  </li>
+                </Fragment>
+              ))}
             </ol>
           </nav>
 
@@ -447,7 +455,7 @@ export function ProductDetail() {
                 </p>
               )}
 
-              <div className="pt-2 flex flex-wrap gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <Link to={quoteHref} className="btn btn--primary">
                   Request a Quote for {product.code ?? product.name} <ArrowRight size={16} />
                 </Link>
@@ -503,39 +511,39 @@ export function ProductDetail() {
 
           <div className="lg:col-span-6">
             <dl className="divide-y divide-[#e5e9ee] border-y border-[#e5e9ee]">
-              <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between">
-                <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672]">
+              <div className="py-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672] shrink-0">
                   Primary Vertical
                 </dt>
-                <dd className="text-[15px] font-semibold text-[#1765d1]">
+                <dd className="text-[15px] font-semibold text-[#1765d1] sm:text-right">
                   <Link to={`/products/${vertical.slug}`} className="hover:underline">
                     {vertical.name}
                   </Link>
                 </dd>
               </div>
               {product.code && (
-                <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between">
-                  <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672]">
+                <div className="py-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672] shrink-0">
                     Trade Code
                   </dt>
-                  <dd className="text-[15px] font-semibold text-[#171b22]">{product.code}</dd>
+                  <dd className="text-[15px] font-semibold text-[#171b22] sm:text-right">{product.code}</dd>
                 </div>
               )}
               {product.crossListed && product.crossListed.length > 0 && (
-                <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between">
-                  <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672]">
+                <div className="py-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672] shrink-0">
                     Cross-Listed Vertical
                   </dt>
-                  <dd className="text-[15px] text-[#171b22]">
+                  <dd className="text-[15px] text-[#171b22] sm:text-right">
                     {product.crossListed.map((c) => getVertical(c)?.name ?? c).join(', ')}
                   </dd>
                 </div>
               )}
-              <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between">
-                <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672]">
+              <div className="py-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672] shrink-0">
                   Downstream Industries
                 </dt>
-                <dd className="text-[15px] text-[#1765d1] text-right">
+                <dd className="text-[15px] text-[#1765d1] sm:text-right">
                   {matchedIndustries.map((ind, idx) => (
                     <span key={ind.id}>
                       {idx > 0 && ', '}
@@ -546,17 +554,17 @@ export function ProductDetail() {
                   ))}
                 </dd>
               </div>
-              <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between">
-                <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672]">
+              <div className="py-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672] shrink-0">
                   Technical Specs &amp; COA
                 </dt>
-                <dd className="text-[15px] text-[#171b22]">Confirmed per enquiry &amp; origin</dd>
+                <dd className="text-[15px] text-[#171b22] sm:text-right">Confirmed per enquiry &amp; origin</dd>
               </div>
-              <div className="py-4 flex flex-col gap-1 sm:flex-row sm:justify-between">
-                <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672]">
+              <div className="py-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#5c6672] shrink-0">
                   Coordinated From
                 </dt>
-                <dd className="text-[15px] text-[#171b22]">Singapore Desk</dd>
+                <dd className="text-[15px] text-[#171b22] sm:text-right">Singapore Desk</dd>
               </div>
             </dl>
           </div>

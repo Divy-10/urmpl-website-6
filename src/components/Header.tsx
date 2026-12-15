@@ -168,10 +168,10 @@ export function Header() {
                           }
                           setMegaOpen((o) => !o);
                         }}
-                        className={`group relative inline-flex items-center gap-1 px-2.5 xl:px-3 py-2.5 text-[13px] xl:text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer bg-transparent border-0 ${
+                        className={`group relative inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-2.5 text-[13.5px] xl:text-[14px] whitespace-nowrap transition-colors cursor-pointer bg-transparent border-0 ${
                           isProductsActive || megaOpen
-                            ? 'text-[#1765d1]'
-                            : 'text-[#171b22] hover:text-[#1765d1]'
+                            ? 'font-semibold text-[#1765d1]'
+                            : 'font-medium text-[#171b22] hover:text-[#1765d1]'
                         }`}
                       >
                         <span>{item.label}</span>
@@ -182,7 +182,7 @@ export function Header() {
                         />
                         <span
                           aria-hidden="true"
-                          className={`absolute left-2.5 right-2.5 xl:left-3 xl:right-3 bottom-0.5 h-[2px] bg-[#1765d1] transition-transform duration-200 origin-left ${
+                          className={`absolute left-2.5 right-2.5 xl:left-3.5 xl:right-3.5 bottom-0.5 h-[2px] bg-[#1765d1] transition-transform duration-200 origin-left ${
                             isProductsActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                           }`}
                         />
@@ -196,10 +196,10 @@ export function Header() {
                     <NavLink
                       to={item.to}
                       className={({ isActive }) =>
-                        `group relative inline-flex items-center px-2.5 xl:px-3 py-2.5 text-[13px] xl:text-[14px] font-medium whitespace-nowrap transition-colors ${
+                        `group relative inline-flex items-center px-2.5 xl:px-3.5 py-2.5 text-[13.5px] xl:text-[14px] whitespace-nowrap transition-colors ${
                           isActive
-                            ? 'text-[#1765d1]'
-                            : 'text-[#171b22] hover:text-[#1765d1]'
+                            ? 'font-semibold text-[#1765d1]'
+                            : 'font-medium text-[#171b22] hover:text-[#1765d1]'
                         }`
                       }
                     >
@@ -208,7 +208,7 @@ export function Header() {
                           <span>{item.label}</span>
                           <span
                             aria-hidden="true"
-                            className={`absolute left-2.5 right-2.5 xl:left-3 xl:right-3 bottom-0.5 h-[2px] bg-[#1765d1] transition-transform duration-200 origin-left ${
+                            className={`absolute left-2.5 right-2.5 xl:left-3.5 xl:right-3.5 bottom-0.5 h-[2px] bg-[#1765d1] transition-transform duration-200 origin-left ${
                               isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                             }`}
                           />
@@ -222,7 +222,7 @@ export function Header() {
           </nav>
 
           {/* Desktop CTA + Mobile Hamburger */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <Link
               to="/request-quote"
               className="hidden sm:inline-flex btn btn--primary btn--sm"
@@ -388,8 +388,10 @@ export function Header() {
                       end
                       onClick={() => setDrawerOpen(false)}
                       className={({ isActive }) =>
-                        `block px-5 py-3.5 font-[family-name:var(--font-head)] text-[15.5px] font-bold ${
-                          isActive ? 'text-[#1765d1]' : 'text-[#171b22]'
+                        `block px-5 py-3.5 font-[family-name:var(--font-head)] text-[15.5px] font-bold transition-colors ${
+                          isActive
+                            ? 'border-l-[3px] border-l-[#1765d1] bg-[#f4f8fd] text-[#1765d1]'
+                            : 'text-[#171b22] hover:bg-[#f9fbfd]'
                         }`
                       }
                     >
@@ -404,7 +406,9 @@ export function Header() {
                           type="button"
                           aria-expanded={mobileProductsOpen}
                           onClick={() => setMobileProductsOpen((s) => !s)}
-                          className="flex w-full items-center justify-between px-5 py-3.5 font-[family-name:var(--font-head)] text-[15.5px] font-bold text-[#171b22] bg-transparent border-0 cursor-pointer text-left"
+                          className={`flex w-full items-center justify-between px-5 py-3.5 font-[family-name:var(--font-head)] text-[15.5px] font-bold bg-transparent border-0 cursor-pointer text-left ${
+                            isProductsActive ? 'text-[#1765d1]' : 'text-[#171b22]'
+                          }`}
                         >
                           <span>Products</span>
                           <ChevronDown
@@ -430,7 +434,7 @@ export function Header() {
                                 <Link
                                   to={`/products/${v.slug}`}
                                   onClick={() => setDrawerOpen(false)}
-                                  className="block px-8 py-2 text-[14px] text-[#39424e] hover:text-[#1765d1]"
+                                  className="block px-8 py-2.5 text-[14px] text-[#39424e] hover:text-[#1765d1]"
                                 >
                                   {v.name}
                                 </Link>
@@ -445,8 +449,10 @@ export function Header() {
                           to={item.to}
                           onClick={() => setDrawerOpen(false)}
                           className={({ isActive }) =>
-                            `block px-5 py-3.5 font-[family-name:var(--font-head)] text-[15.5px] font-bold ${
-                              isActive ? 'text-[#1765d1]' : 'text-[#171b22]'
+                            `block px-5 py-3.5 font-[family-name:var(--font-head)] text-[15.5px] font-bold transition-colors ${
+                              isActive
+                                ? 'border-l-[3px] border-l-[#1765d1] bg-[#f4f8fd] text-[#1765d1]'
+                                : 'text-[#171b22] hover:bg-[#f9fbfd]'
                             }`
                           }
                         >

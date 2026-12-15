@@ -61,7 +61,7 @@ export function Insights() {
                         const first = INSIGHTS.find((a) => t === 'All' || a.tag === t);
                         if (first) setOpenId(first.id);
                       }}
-                      className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-[38px] rounded-[4px] border px-3.5 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
                         active
                           ? 'border-[#1765d1] bg-[#1765d1] text-white'
                           : 'border-[#d6dfe8] bg-white text-[#39424e] hover:border-[#1765d1]'

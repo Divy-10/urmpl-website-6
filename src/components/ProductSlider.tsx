@@ -55,7 +55,7 @@ export function ProductSlider() {
                   setFilter(t.key);
                   trackRef.current?.scrollTo({ left: 0, behavior: 'auto' });
                 }}
-                className={`rounded-[4px] border px-4 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
+                className={`min-h-[40px] rounded-[4px] border px-4 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'border-[#1765d1] bg-[#1765d1] text-white'
                     : 'border-[#d6dfe8] bg-white text-[#39424e] hover:border-[#1765d1] hover:text-[#1765d1]'
@@ -72,7 +72,7 @@ export function ProductSlider() {
             type="button"
             onClick={() => scrollByCard(-1)}
             aria-label="Previous products"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#cdd6e0] bg-white text-[#102b46] hover:border-[#1765d1] hover:text-[#1765d1] transition-colors cursor-pointer"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#cdd6e0] bg-white text-[#102b46] hover:border-[#1765d1] hover:text-[#1765d1] transition-colors cursor-pointer"
           >
             <ArrowLeft size={18} />
           </button>
@@ -80,7 +80,7 @@ export function ProductSlider() {
             type="button"
             onClick={() => scrollByCard(1)}
             aria-label="Next products"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1765d1] bg-[#1765d1] text-white hover:bg-[#1257b8] transition-colors cursor-pointer"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#1765d1] bg-[#1765d1] text-white hover:bg-[#1257b8] transition-colors cursor-pointer"
           >
             <ArrowRight size={18} />
           </button>
@@ -111,7 +111,7 @@ export function ProductSlider() {
                 <img
                   src={prod.image.src}
                   alt={prod.image.alt}
-                  decoding="async"
+                  loading="eager"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 {prod.code && (
@@ -143,7 +143,7 @@ export function ProductSlider() {
                   </Link>
                   <Link
                     to={quoteHref}
-                    className="ml-auto rounded-[4px] border border-[#d6dfe8] px-3 py-1.5 text-[12.5px] font-semibold text-[#102b46] hover:border-[#1765d1] hover:bg-[#e8f0fb] hover:text-[#1765d1] transition-colors"
+                    className="ml-auto inline-flex min-h-[36px] items-center rounded-[4px] border border-[#d6dfe8] px-3 py-1.5 text-[12.5px] font-semibold text-[#102b46] hover:border-[#1765d1] hover:bg-[#e8f0fb] hover:text-[#1765d1] transition-colors"
                   >
                     Quote
                   </Link>

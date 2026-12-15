@@ -68,7 +68,7 @@ export function TradeMap({
             type="button"
             aria-pressed={region === null}
             onClick={() => setRegion(null)}
-            className={`rounded-[4px] border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
+            className={`min-h-[38px] rounded-[4px] border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
               region === null
                 ? 'border-[#3ba4f2] bg-[#3ba4f2] text-[#081525]'
                 : 'border-white/20 bg-white/5 text-white/85 hover:border-white/40 hover:text-white'
@@ -84,7 +84,7 @@ export function TradeMap({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setRegion(active ? null : r.id)}
-                className={`rounded-[4px] border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
+                className={`min-h-[38px] rounded-[4px] border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'border-[#3ba4f2] bg-[#3ba4f2] text-[#081525]'
                     : 'border-white/20 bg-white/5 text-white/85 hover:border-white/40 hover:text-white'
@@ -232,19 +232,20 @@ export function TradeMap({
                 : 'Connected across five regions from our Singapore headquarters.'}
             </span>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {visibleMarkets.map((m) => (
               <button
                 key={m.id}
                 type="button"
+                onClick={() => setHoveredMarket((cur) => (cur === m.id ? null : m.id))}
                 onMouseEnter={() => setHoveredMarket(m.id)}
                 onMouseLeave={() => setHoveredMarket(null)}
                 onFocus={() => setHoveredMarket(m.id)}
                 onBlur={() => setHoveredMarket(null)}
-                className={`rounded-[3px] border px-2 py-0.5 text-[12px] transition-colors cursor-pointer ${
+                className={`min-h-[36px] rounded-[4px] border px-3 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer ${
                   hoveredMarket === m.id
                     ? 'border-[#3ba4f2] bg-[#3ba4f2]/20 text-white'
-                    : 'border-white/15 bg-white/5 text-[#d4e2f0]'
+                    : 'border-white/15 bg-white/5 text-[#d4e2f0] hover:border-white/35'
                 }`}
               >
                 {m.name}

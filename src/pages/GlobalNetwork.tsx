@@ -129,7 +129,7 @@ export function GlobalNetwork() {
                 </a>
               </li>
             </ul>
-            <div className="pt-2 flex flex-wrap gap-3">
+            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <Link to="/request-quote" className="btn btn--primary">
                 Request a Quote <ArrowRight size={16} />
               </Link>

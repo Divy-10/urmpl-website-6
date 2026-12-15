@@ -28,7 +28,7 @@ export function Reveal({
 
     const checkVisible = () => {
       const rect = el.getBoundingClientRect();
-      if (rect.top <= window.innerHeight + 120) {
+      if (rect.top <= window.innerHeight + 240) {
         setShown(true);
         return true;
       }
@@ -46,13 +46,13 @@ export function Reveal({
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 120) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 240) {
           setShown(true);
           window.removeEventListener('scroll', onScroll);
           io.disconnect();
         }
       },
-      { rootMargin: '120px 0px 120px 0px', threshold: 0.01 },
+      { rootMargin: '240px 0px 240px 0px', threshold: 0.01 },
     );
 
     io.observe(el);

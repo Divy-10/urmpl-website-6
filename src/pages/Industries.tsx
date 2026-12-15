@@ -54,7 +54,7 @@ export function IndustriesIndex() {
                     <img
                       src={ind.image.src}
                       alt={ind.image.alt}
-                      loading="lazy"
+                      loading="eager"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute top-3 left-3 rounded-[4px] bg-[#102b46]/88 px-2.5 py-1 font-[family-name:var(--font-head)] text-[11px] font-bold text-white tabular">

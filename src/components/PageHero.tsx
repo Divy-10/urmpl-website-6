@@ -25,8 +25,8 @@ export function PageHero({
   return (
     <section
       className={`relative overflow-hidden border-b border-[#e5e9ee] ${
-        hasImage ? 'bg-[#102b46] text-white' : 'bg-[#eef4f8] text-[#171b22]'
-      } ${compact ? 'py-12 md:py-16' : 'py-14 md:py-22'}`}
+        hasImage ? 'bg-[#0e2640] text-white' : 'bg-[#f4f7fb] text-[#171b22]'
+      } ${compact ? 'py-11 md:py-15' : 'py-14 md:py-20'}`}
     >
       {image && (
         <>
@@ -38,7 +38,7 @@ export function PageHero({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0a1f35]/95 via-[#0f2b48]/85 to-[#0f2b48]/55"
+            className="absolute inset-0 bg-gradient-to-r from-[#091c30]/96 via-[#0e2844]/88 to-[#0e2844]/62"
           />
         </>
       )}
@@ -104,7 +104,7 @@ export function PageHero({
           )}
           {children && (
             <HeroTextReveal delay={0.2}>
-              <div className="mt-7 flex flex-wrap gap-3">{children}</div>
+              <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">{children}</div>
             </HeroTextReveal>
           )}
         </div>

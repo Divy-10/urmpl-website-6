@@ -39,18 +39,18 @@ export function HowWeWork() {
                 type="button"
                 onClick={() => setModelIdx((i) => (i === 0 ? 1 : 0))}
                 aria-label="Previous trade model"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#cdd6e0] bg-white text-[#102b46] hover:border-[#1765d1] hover:text-[#1765d1] transition-colors cursor-pointer"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#cdd6e0] bg-white text-[#102b46] hover:border-[#1765d1] hover:text-[#1765d1] transition-colors cursor-pointer"
               >
                 <ArrowLeft size={18} />
               </button>
-              <span className="font-[family-name:var(--font-head)] text-[14px] font-bold text-[#102b46] tabular">
+              <span className="font-[family-name:var(--font-head)] text-[14px] font-bold text-[#102b46] whitespace-nowrap tabular">
                 0{modelIdx + 1} / 0{TRADE_MODELS.length}
               </span>
               <button
                 type="button"
                 onClick={() => setModelIdx((i) => (i === 0 ? 1 : 0))}
                 aria-label="Next trade model"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1765d1] bg-[#1765d1] text-white hover:bg-[#1257b8] transition-colors cursor-pointer"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#1765d1] bg-[#1765d1] text-white hover:bg-[#1257b8] transition-colors cursor-pointer"
               >
                 <ArrowRight size={18} />
               </button>
@@ -59,13 +59,13 @@ export function HowWeWork() {
 
           <div className="grid grid-cols-1 gap-8 rounded-[6px] border border-[#dce4ed] bg-white p-6 md:p-9 lg:grid-cols-12 lg:items-center shadow-[var(--shadow-sm)]">
             <div className="lg:col-span-6 space-y-4">
-              <div className="flex gap-2 mb-2">
+              <div className="flex flex-wrap gap-2 mb-2">
                 {TRADE_MODELS.map((m, idx) => (
                   <button
                     key={m.id}
                     type="button"
                     onClick={() => setModelIdx(idx)}
-                    className={`rounded-[4px] border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[38px] rounded-[4px] border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                       modelIdx === idx
                         ? 'border-[#1765d1] bg-[#1765d1] text-white'
                         : 'border-[#dce4ed] bg-[#f6f9fc] text-[#39424e] hover:border-[#1765d1]'

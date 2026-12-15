@@ -62,8 +62,8 @@ export function Home() {
         <div className="container-corporate relative z-10 py-14 md:py-20">
           <div className="max-w-[600px]">
             <HeroTextReveal delay={0.04}>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c7dff7] bg-[#e8f0fb] px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#1765d1]">
-                <span className="h-2 w-2 rounded-full bg-[#1765d1]" aria-hidden="true" />
+              <div className="mb-5 inline-flex items-center gap-2 rounded-[4px] sm:rounded-full border border-[#c7dff7] bg-[#e8f0fb] px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-[11.5px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#1765d1]">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#1765d1]" aria-hidden="true" />
                 <span>Singapore Trading &amp; Indenting · Since {COMPANY.established}</span>
               </div>
             </HeroTextReveal>
@@ -84,7 +84,7 @@ export function Home() {
             </HeroTextReveal>
 
             <HeroTextReveal delay={0.28}>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <Link to="/products" className="btn btn--primary">
                   Explore Traded Products <ArrowRight size={16} />
                 </Link>
@@ -197,7 +197,7 @@ export function Home() {
                 className="h-[116%] w-full object-cover"
               />
             </ParallaxFrame>
-            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 rounded-[6px] border border-[#e5e9ee] bg-white px-5 py-4 shadow-[var(--shadow)] flex items-center gap-4">
+            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-4 lg:-left-5 rounded-[6px] border border-[#dce4ed] bg-white px-5 py-4 shadow-[var(--shadow)] flex items-center gap-4">
               <span className="font-[family-name:var(--font-head)] text-[28px] font-extrabold text-[#1765d1] tabular">
                 2006
               </span>
@@ -237,7 +237,7 @@ export function Home() {
                     <img
                       src={v.image.src}
                       alt={v.image.alt}
-                      loading="lazy"
+                      loading="eager"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute top-3 left-3 rounded-[4px] bg-[#102b46]/88 px-2.5 py-1 font-[family-name:var(--font-head)] text-[11px] font-bold uppercase tracking-[0.08em] text-white tabular">
@@ -339,8 +339,8 @@ export function Home() {
                     onMouseEnter={() => setActiveIndustrySlug(ind.slug)}
                     className={`group rounded-[6px] border p-4 transition-all duration-200 ${
                       isSelected
-                        ? 'border-[#1765d1] bg-white shadow-[0_10px_26px_-14px_rgba(23,101,209,0.28)]'
-                        : 'border-[#dce4ed] bg-white/80 hover:border-[#b5cbe0] hover:bg-white'
+                        ? 'border-[#1765d1] border-l-[3px] border-l-[#1765d1] bg-white shadow-[0_10px_26px_-14px_rgba(23,101,209,0.28)]'
+                        : 'border-[#dce4ed] bg-white/85 hover:border-[#b5cbe0] hover:bg-white'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -362,7 +362,7 @@ export function Home() {
                       <Link
                         to={`/industries/${ind.slug}`}
                         aria-label={`Open ${ind.name} sector page`}
-                        className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e5e9ee] text-[#1765d1] hover:bg-[#1765d1] hover:text-white transition-colors"
+                        className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#dce4ed] text-[#1765d1] hover:bg-[#1765d1] hover:text-white transition-colors"
                       >
                         <ArrowUpRight size={15} />
                       </Link>
@@ -548,7 +548,7 @@ export function Home() {
                   id="home-quick-product"
                   value={quickProduct}
                   onChange={(e) => setQuickProduct(e.target.value)}
-                  className="h-12 w-full min-w-0 flex-1 rounded-[4px] border border-[#cdd6e0] bg-white px-3.5 text-[14.5px] text-[#171b22] focus:border-[#1765d1] focus:outline-none"
+                  className="h-12 min-h-[48px] w-full min-w-0 sm:flex-1 rounded-[4px] border border-[#cdd6e0] bg-white px-3.5 text-[14.5px] text-[#171b22] focus:border-[#1765d1] focus:outline-none"
                 >
                   <option value="">Choose a product (optional)…</option>
                   {VERTICALS.filter((v) => v.availability === 'active').map((v) => (

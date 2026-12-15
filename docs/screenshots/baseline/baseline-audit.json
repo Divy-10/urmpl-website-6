@@ -1,0 +1,3126 @@
+{
+  "overflows": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "brokenImages": [],
+  "badHeadings": [],
+  "smallTouchTargets": [
+    {
+      "vp": 768,
+      "route": "/",
+      "count": 8,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "text": "Malaysia",
+          "w": 68,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "India",
+          "w": 45,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Pakistan",
+          "w": 66,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bangladesh",
+          "w": 84,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "China",
+          "w": 51,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Taiwan",
+          "w": 58,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "South Korea",
+          "w": 87,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Eastern Europe",
+          "w": 104,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/global-network",
+      "count": 8,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "text": "Malaysia",
+          "w": 68,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "India",
+          "w": 45,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Pakistan",
+          "w": 66,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bangladesh",
+          "w": 84,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "China",
+          "w": 51,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Taiwan",
+          "w": 58,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "South Korea",
+          "w": 87,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Eastern Europe",
+          "w": 104,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/how-we-work",
+      "count": 2,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "text": "Previous trade model",
+          "w": 31,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Next trade model",
+          "w": 31,
+          "h": 40
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/contact",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/request-quote",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/request-quote?type=callback",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/",
+      "count": 8,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "text": "Malaysia",
+          "w": 68,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "India",
+          "w": 45,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Pakistan",
+          "w": 66,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bangladesh",
+          "w": 84,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "China",
+          "w": 51,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Taiwan",
+          "w": 58,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "South Korea",
+          "w": 87,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Eastern Europe",
+          "w": 104,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/global-network",
+      "count": 8,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "text": "Malaysia",
+          "w": 68,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "India",
+          "w": 45,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Pakistan",
+          "w": 66,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bangladesh",
+          "w": 84,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "China",
+          "w": 51,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Taiwan",
+          "w": 58,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "South Korea",
+          "w": 87,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Eastern Europe",
+          "w": 104,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/contact",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/request-quote",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/request-quote?type=callback",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/",
+      "count": 8,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "text": "Malaysia",
+          "w": 68,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "India",
+          "w": 45,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Pakistan",
+          "w": 66,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bangladesh",
+          "w": 84,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "China",
+          "w": 51,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Taiwan",
+          "w": 58,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "South Korea",
+          "w": 87,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Eastern Europe",
+          "w": 104,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/global-network",
+      "count": 8,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "text": "Malaysia",
+          "w": 68,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "India",
+          "w": 45,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Pakistan",
+          "w": 66,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bangladesh",
+          "w": 84,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "China",
+          "w": 51,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Taiwan",
+          "w": 58,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "South Korea",
+          "w": 87,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Eastern Europe",
+          "w": 104,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/contact",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/request-quote",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/request-quote?type=callback",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/",
+      "count": 8,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "text": "Malaysia",
+          "w": 68,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "India",
+          "w": 45,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Pakistan",
+          "w": 66,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bangladesh",
+          "w": 84,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "China",
+          "w": 51,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Taiwan",
+          "w": 58,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "South Korea",
+          "w": 87,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Eastern Europe",
+          "w": 104,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/global-network",
+      "count": 8,
+      "sample": [
+        {
+          "tag": "BUTTON",
+          "text": "Malaysia",
+          "w": 68,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "India",
+          "w": 45,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Pakistan",
+          "w": 66,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bangladesh",
+          "w": 84,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "China",
+          "w": 51,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Taiwan",
+          "w": 58,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "South Korea",
+          "w": 87,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Eastern Europe",
+          "w": 104,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/contact",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/request-quote",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/request-quote?type=callback",
+      "count": 1,
+      "sample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 204,
+          "h": 26
+        }
+      ]
+    }
+  ],
+  "clippedElements": [
+    {
+      "vp": 1920,
+      "route": "/",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        },
+        {
+          "tag": "A",
+          "text": "POYPetrochemicals",
+          "left": 1929,
+          "right": 2293
+        },
+        {
+          "tag": "A",
+          "text": "Partially Oriented Yarn",
+          "left": 1953,
+          "right": 2146.578125
+        },
+        {
+          "tag": "P",
+          "text": "Continuous polyester filament ",
+          "left": 1953,
+          "right": 2269
+        },
+        {
+          "tag": "A",
+          "text": "View Specifications",
+          "left": 1953,
+          "right": 2102.265625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/about",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/products",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/products/textile-yarns",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/products/petrochemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/products/chemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/products/minerals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/products/agro",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/products/packaging",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/products/petrochemicals/pta",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/products/textile-yarns/cotton-yarn",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/industries",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/industries/synthetic-fibres",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/industries/weaving-texturising",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/global-network",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/how-we-work",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/insights",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/careers",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/contact",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/request-quote",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/request-quote?type=callback",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/privacy-policy",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1920,
+      "route": "/terms",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        },
+        {
+          "tag": "A",
+          "text": "PETPetrochemicals",
+          "left": 1303,
+          "right": 1667
+        },
+        {
+          "tag": "P",
+          "text": "Polyethylene terephthalate pol",
+          "left": 1327,
+          "right": 1643
+        },
+        {
+          "tag": "A",
+          "text": "View Specifications",
+          "left": 1327,
+          "right": 1476.265625
+        },
+        {
+          "tag": "A",
+          "text": "Quote",
+          "left": 1580.390625,
+          "right": 1643
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/about",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/products",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/products/textile-yarns",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/products/petrochemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/products/chemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/products/minerals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/products/agro",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/products/packaging",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/products/petrochemicals/pta",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/products/textile-yarns/cotton-yarn",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/industries",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/industries/synthetic-fibres",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/industries/weaving-texturising",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/global-network",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/how-we-work",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/insights",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/careers",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/contact",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/request-quote",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/request-quote?type=callback",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/privacy-policy",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1440,
+      "route": "/terms",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        },
+        {
+          "tag": "A",
+          "text": "PETPetrochemicals",
+          "left": 1223,
+          "right": 1587
+        },
+        {
+          "tag": "A",
+          "text": "PET Chips",
+          "left": 1247,
+          "right": 1333.109375
+        },
+        {
+          "tag": "P",
+          "text": "Polyethylene terephthalate pol",
+          "left": 1247,
+          "right": 1563
+        },
+        {
+          "tag": "A",
+          "text": "View Specifications",
+          "left": 1247,
+          "right": 1396.265625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/about",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/products",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/products/textile-yarns",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/products/petrochemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/products/chemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/products/minerals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/products/agro",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/products/packaging",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/products/petrochemicals/pta",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/products/textile-yarns/cotton-yarn",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/industries",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/industries/synthetic-fibres",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/industries/weaving-texturising",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/global-network",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/how-we-work",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/insights",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/careers",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/contact",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/request-quote",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/request-quote?type=callback",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/privacy-policy",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1280,
+      "route": "/terms",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        },
+        {
+          "tag": "A",
+          "text": "PVCPetrochemicals",
+          "left": 797,
+          "right": 1161
+        },
+        {
+          "tag": "P",
+          "text": "Polyvinyl chloride suspension ",
+          "left": 821,
+          "right": 1137
+        },
+        {
+          "tag": "A",
+          "text": "Quote",
+          "left": 1074.390625,
+          "right": 1137
+        },
+        {
+          "tag": "A",
+          "text": "PETPetrochemicals",
+          "left": 1183,
+          "right": 1547
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/about",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/products",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/products/textile-yarns",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/products/petrochemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/products/chemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/products/minerals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/products/agro",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/products/packaging",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/products/petrochemicals/pta",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/products/textile-yarns/cotton-yarn",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/industries",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/industries/synthetic-fibres",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/industries/weaving-texturising",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/global-network",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/how-we-work",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/insights",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/careers",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/contact",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/request-quote",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/request-quote?type=callback",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/privacy-policy",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 1024,
+      "route": "/terms",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        },
+        {
+          "tag": "A",
+          "text": "PVCPetrochemicals",
+          "left": 745,
+          "right": 1083
+        },
+        {
+          "tag": "A",
+          "text": "PVC Resin",
+          "left": 769,
+          "right": 857.296875
+        },
+        {
+          "tag": "P",
+          "text": "Polyvinyl chloride suspension ",
+          "left": 769,
+          "right": 1059
+        },
+        {
+          "tag": "A",
+          "text": "View Specifications",
+          "left": 769,
+          "right": 918.265625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/about",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/products",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/products/textile-yarns",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/products/petrochemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/products/chemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/products/minerals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/products/agro",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/products/packaging",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/products/petrochemicals/pta",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/products/textile-yarns/cotton-yarn",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/industries",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/industries/synthetic-fibres",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/industries/weaving-texturising",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/global-network",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/how-we-work",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/insights",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/careers",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/contact",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/request-quote",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/request-quote?type=callback",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/privacy-policy",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 768,
+      "route": "/terms",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        },
+        {
+          "tag": "A",
+          "text": "MEGPetrochemicals",
+          "left": 406.5,
+          "right": 770
+        },
+        {
+          "tag": "A",
+          "text": "Monoethylene Glycol",
+          "left": 430.5,
+          "right": 614.40625
+        },
+        {
+          "tag": "P",
+          "text": "Co-feedstock with PTA in polye",
+          "left": 430.5,
+          "right": 746
+        },
+        {
+          "tag": "A",
+          "text": "View Specifications",
+          "left": 430.5,
+          "right": 579.765625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/about",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/products",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/products/textile-yarns",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/products/petrochemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/products/chemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/products/minerals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/products/agro",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/products/packaging",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/products/petrochemicals/pta",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/products/textile-yarns/cotton-yarn",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/industries",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/industries/synthetic-fibres",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/industries/weaving-texturising",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/global-network",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/how-we-work",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/insights",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/careers",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/contact",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/request-quote",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/request-quote?type=callback",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/privacy-policy",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 430,
+      "route": "/terms",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        },
+        {
+          "tag": "A",
+          "text": "MEGPetrochemicals",
+          "left": 372.5,
+          "right": 702
+        },
+        {
+          "tag": "A",
+          "text": "Monoethylene Glycol",
+          "left": 396.5,
+          "right": 580.40625
+        },
+        {
+          "tag": "P",
+          "text": "Co-feedstock with PTA in polye",
+          "left": 396.5,
+          "right": 678
+        },
+        {
+          "tag": "A",
+          "text": "View Specifications",
+          "left": 396.5,
+          "right": 545.765625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/about",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/products",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/products/textile-yarns",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/products/petrochemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/products/chemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/products/minerals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/products/agro",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/products/packaging",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/products/petrochemicals/pta",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/products/textile-yarns/cotton-yarn",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/industries",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/industries/synthetic-fibres",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/industries/weaving-texturising",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/global-network",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/how-we-work",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/insights",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/careers",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/contact",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/request-quote",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/request-quote?type=callback",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/privacy-policy",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 390,
+      "route": "/terms",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        },
+        {
+          "tag": "A",
+          "text": "MEGPetrochemicals",
+          "left": 347,
+          "right": 651
+        },
+        {
+          "tag": "A",
+          "text": "Monoethylene Glycol",
+          "left": 371,
+          "right": 554.90625
+        },
+        {
+          "tag": "P",
+          "text": "Co-feedstock with PTA in polye",
+          "left": 371,
+          "right": 627
+        },
+        {
+          "tag": "A",
+          "text": "View Specifications",
+          "left": 371,
+          "right": 520.265625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/about",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/products",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/products/textile-yarns",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/products/petrochemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/products/chemicals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/products/minerals",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/products/agro",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/products/packaging",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/products/petrochemicals/pta",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/products/textile-yarns/cotton-yarn",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/industries",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/industries/synthetic-fibres",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/industries/weaving-texturising",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        },
+        {
+          "tag": "A",
+          "text": "Request Quote for Weaving & Te",
+          "left": 20,
+          "right": 371.390625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/global-network",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/how-we-work",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/insights",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/careers",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/contact",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/request-quote",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/request-quote?type=callback",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/privacy-policy",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    },
+    {
+      "vp": 360,
+      "route": "/terms",
+      "clipped": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "left": -9999,
+          "right": -9828.890625
+        }
+      ]
+    }
+  ],
+  "routeMetrics": [
+    {
+      "route": "/",
+      "docH": 11852
+    },
+    {
+      "route": "/about",
+      "docH": 5700
+    },
+    {
+      "route": "/products",
+      "docH": 5711
+    },
+    {
+      "route": "/products/textile-yarns",
+      "docH": 4367
+    },
+    {
+      "route": "/products/petrochemicals",
+      "docH": 3489
+    },
+    {
+      "route": "/products/chemicals",
+      "docH": 2140
+    },
+    {
+      "route": "/products/minerals",
+      "docH": 2140
+    },
+    {
+      "route": "/products/agro",
+      "docH": 2183
+    },
+    {
+      "route": "/products/packaging",
+      "docH": 2183
+    },
+    {
+      "route": "/products/petrochemicals/pta",
+      "docH": 2836
+    },
+    {
+      "route": "/products/textile-yarns/cotton-yarn",
+      "docH": 2814
+    },
+    {
+      "route": "/industries",
+      "docH": 4080
+    },
+    {
+      "route": "/industries/synthetic-fibres",
+      "docH": 2698
+    },
+    {
+      "route": "/industries/weaving-texturising",
+      "docH": 3464
+    },
+    {
+      "route": "/global-network",
+      "docH": 4608
+    },
+    {
+      "route": "/how-we-work",
+      "docH": 5737
+    },
+    {
+      "route": "/insights",
+      "docH": 3057
+    },
+    {
+      "route": "/careers",
+      "docH": 2304
+    },
+    {
+      "route": "/contact",
+      "docH": 1976
+    },
+    {
+      "route": "/request-quote",
+      "docH": 2254
+    },
+    {
+      "route": "/request-quote?type=callback",
+      "docH": 1720
+    },
+    {
+      "route": "/privacy-policy",
+      "docH": 1604
+    },
+    {
+      "route": "/terms",
+      "docH": 1604
+    }
+  ]
+}
