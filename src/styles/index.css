@@ -392,6 +392,9 @@
   background: radial-gradient(120% 80% at 70% 100%, #0f2c52, #06142a 70%);
   color: rgb(255 255 255 / 0.8);
 }
+.voyage--hero {
+  border-top: 0;
+}
 .voyage--pinned {
   height: 360vh;
 }

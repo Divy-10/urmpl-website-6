@@ -67,7 +67,14 @@ function useMediaQuery(query: string) {
   return matches;
 }
 
-export function ContainerVoyage({ showLink = true }: { showLink?: boolean }) {
+export function ContainerVoyage({
+  showLink = true,
+  asHero = false,
+}: {
+  showLink?: boolean;
+  asHero?: boolean;
+}) {
+  const HeadingTag = asHero ? 'h1' : 'h2';
   const reduced = Boolean(useReducedMotion());
   const desktop = useMediaQuery('(min-width: 960px)');
   const animated = desktop && !reduced;
@@ -192,7 +199,7 @@ export function ContainerVoyage({ showLink = true }: { showLink?: boolean }) {
   return (
     <section
       ref={rootRef}
-      className={`voyage ${animated ? 'voyage--pinned' : 'voyage--static'}`}
+      className={`voyage ${animated ? 'voyage--pinned' : 'voyage--static'} ${asHero ? 'voyage--hero' : ''}`}
       aria-labelledby="voyage-title"
     >
       <div className="voyage__sticky">
@@ -204,9 +211,9 @@ export function ContainerVoyage({ showLink = true }: { showLink?: boolean }) {
             <span className="h-px w-10 bg-white/25" aria-hidden="true" />
           </div>
 
-          <h2 id="voyage-title" className="voyage__title">
+          <HeadingTag id="voyage-title" className="voyage__title">
             From producer to port, <span className="text-[#3ba4f2]">one</span> accountable desk.
-          </h2>
+          </HeadingTag>
 
           <p className="voyage__lead">
             Every trade follows the same five stages, coordinated from Singapore.

@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { TRADE_MODELS } from '@/data/company';
 import { ENQUIRY_CHECKLIST } from '@/data/content';
 import { usePageMeta } from '@/lib/seo';
-import { PageHero } from '@/components/PageHero';
 import { ContainerVoyage } from '@/components/ContainerVoyage';
 import { CtaBand } from '@/components/CtaBand';
 import { Reveal } from '@/components/Motion';
@@ -20,19 +19,8 @@ export function HowWeWork() {
 
   return (
     <>
-      <PageHero
-        eyebrow="How We Work"
-        title="From Requirement to Reliable Supply"
-        intro="Every trade follows five structured stages — sourcing, quality verification, commercial coordination, logistics, and delivery follow-through — managed from Singapore."
-        image={{
-          src: '/images/stack-1400.webp',
-          alt: 'Organized intermodal cargo containers ready for maritime shipment',
-        }}
-        crumbs={[{ label: 'How We Work' }]}
-      />
-
       {/* Five-Stage Animated Container Voyage Process */}
-      <ContainerVoyage showLink={false} />
+      <ContainerVoyage showLink={false} asHero />
 
       {/* Interactive Trading vs Indenting Switcher (Demo 4 PagedSlider refined) */}
       <section className="section-pad bg-[#eef4f8] border-y border-[#e5e9ee]">
