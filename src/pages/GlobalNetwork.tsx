@@ -29,20 +29,21 @@ export function GlobalNetwork() {
       />
 
       {/* Interactive Network Map */}
-      <section className="section-pad bg-[#102b46] text-white">
+      <section className="section-pad bg-white border-b border-[#e5e9ee]">
         <div className="container-corporate">
           <SectionHeading
             eyebrow="Trade Corridors"
             title="Every Trade Lane Runs Through Singapore"
             intro="Select a region below to highlight its listed markets and trace connections from our Singapore hub."
-            light
           />
-          <TradeMap idPrefix="global-network-map" />
+          <div className="rounded-[8px] border border-[#193b5e] bg-[#102b46] p-4 sm:p-6 md:p-7 text-white shadow-[var(--shadow)]">
+            <TradeMap idPrefix="global-network-map" />
+          </div>
         </div>
       </section>
 
       {/* Regional Breakdown */}
-      <section className="section-pad bg-white">
+      <section className="section-pad bg-[#eef4f8] border-b border-[#e5e9ee]">
         <div className="container-corporate">
           <SectionHeading
             eyebrow="Regional Coverage"
@@ -57,7 +58,7 @@ export function GlobalNetwork() {
                 <Reveal
                   key={region.id}
                   delay={(idx % 3) * 70}
-                  className="flex flex-col justify-between rounded-[6px] border border-[#e5e9ee] bg-[#fafcfe] p-6"
+                  className="flex flex-col justify-between rounded-[6px] border border-[#dce4ed] bg-white p-6"
                 >
                   <div>
                     <span className="font-[family-name:var(--font-head)] text-[12px] font-extrabold tracking-[0.1em] text-[#1765d1] tabular">
@@ -92,7 +93,7 @@ export function GlobalNetwork() {
       </section>
 
       {/* Singapore Hub Spotlight */}
-      <section className="section-pad bg-[#eef4f8] border-y border-[#e5e9ee]">
+      <section className="section-pad bg-white border-b border-[#e5e9ee]">
         <div className="container-corporate grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-6">
             <div className="overflow-hidden rounded-[6px] border border-[#dce4ed] bg-[#102b46] shadow-[var(--shadow)]">
@@ -142,7 +143,7 @@ export function GlobalNetwork() {
       </section>
 
       {/* Network Principles */}
-      <section className="section-pad bg-white">
+      <section className="section-pad bg-[#eef4f8]">
         <div className="container-corporate">
           <SectionHeading
             eyebrow="In Practice"
@@ -153,7 +154,7 @@ export function GlobalNetwork() {
               <Reveal
                 key={p.title}
                 delay={idx * 70}
-                className="rounded-[6px] border border-[#e5e9ee] bg-[#fafcfe] p-6"
+                className="rounded-[6px] border border-[#dce4ed] bg-white p-6"
               >
                 <span className="font-[family-name:var(--font-head)] text-[13px] font-extrabold text-[#1765d1] tabular">
                   0{idx + 1}
