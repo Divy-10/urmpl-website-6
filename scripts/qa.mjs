@@ -217,13 +217,16 @@ async function main() {
               await page.waitForTimeout(500);
               await netSec.screenshot({ path: path.join(shotsDir, 'desktop-1440-global-network-section.png') });
             }
-            // Trading Process section on Home
-            const procSec = page.getByRole('heading', { name: /Five Stages From Requirement to Delivery/i }).locator('xpath=ancestor::section[1]');
+            // Trading Process section on Home (capture at Stage 03 crane loading state)
+            const procSec = page.locator('#voyage-title').locator('xpath=ancestor::section[1]');
             const procBox = await procSec.boundingBox();
             if (procBox) {
-              await page.evaluate((y) => window.scrollTo({ top: Math.max(0, y - 80), behavior: 'instant' }), procBox.y);
-              await page.waitForTimeout(500);
-              await procSec.screenshot({ path: path.join(shotsDir, 'desktop-1440-trading-process-section.png') });
+              await page.evaluate(
+                ({ y, h }) => window.scrollTo({ top: y + h * 0.25, behavior: 'instant' }),
+                { y: procBox.y, h: procBox.height },
+              );
+              await page.waitForTimeout(450);
+              await page.screenshot({ path: path.join(shotsDir, 'desktop-1440-trading-process-section.png') });
             }
           } else if (
             route === '/about' ||
@@ -285,10 +288,14 @@ async function main() {
     if (seaPressed !== 'true') issues.push('TradeMap region filter did not set aria-pressed');
     await dPage.waitForTimeout(250);
 
-    // Process timeline click
+    // ContainerVoyage stage interaction (clicking Commercial Coordination activates stage 03)
     await dPage.getByRole('button', { name: /Commercial Coordination/i }).click();
-    const stage3Visible = await dPage.getByText(/Stage 03 · Commercial/i).isVisible();
-    if (!stage3Visible) issues.push('ProcessTimeline Stage 03 selection failed');
+    await dPage.waitForTimeout(650);
+    const stage3Current = await dPage
+      .locator('.voyage__steps li')
+      .nth(2)
+      .getAttribute('aria-current');
+    if (stage3Current !== 'step') issues.push('ContainerVoyage Stage 03 activation failed');
     await dPage.waitForTimeout(250);
 
     // Product Detail -> Page Reload -> Request Quote Auto-Selection

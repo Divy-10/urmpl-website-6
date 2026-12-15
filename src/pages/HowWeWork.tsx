@@ -5,8 +5,7 @@ import { TRADE_MODELS } from '@/data/company';
 import { ENQUIRY_CHECKLIST } from '@/data/content';
 import { usePageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/PageHero';
-import { SectionHeading } from '@/components/SectionHeading';
-import { ProcessTimeline } from '@/components/ProcessTimeline';
+import { ContainerVoyage } from '@/components/ContainerVoyage';
 import { CtaBand } from '@/components/CtaBand';
 import { Reveal } from '@/components/Motion';
 
@@ -32,17 +31,8 @@ export function HowWeWork() {
         crumbs={[{ label: 'How We Work' }]}
       />
 
-      {/* Five-Stage Animated Process */}
-      <section className="section-pad bg-white">
-        <div className="container-corporate">
-          <SectionHeading
-            eyebrow="Execution Sequence"
-            title="Five Stages, One Accountable Desk"
-            intro="Click any stage below to review the commercial and logistical checks carried out by our Singapore office."
-          />
-          <ProcessTimeline />
-        </div>
-      </section>
+      {/* Five-Stage Animated Container Voyage Process */}
+      <ContainerVoyage showLink={false} />
 
       {/* Interactive Trading vs Indenting Switcher (Demo 4 PagedSlider refined) */}
       <section className="section-pad bg-[#eef4f8] border-y border-[#e5e9ee]">

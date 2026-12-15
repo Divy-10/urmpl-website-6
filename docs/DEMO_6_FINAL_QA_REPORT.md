@@ -2,22 +2,22 @@
 
 ## 1. Test Environment & Scope
 
-- **Tooling**: TypeScript (`tsc --noEmit`), Vite 7 production bundler, and automated Chromium Playwright Core (`scripts/qa.mjs` + `verify-contact.mjs`) running against `vite preview` (`http://localhost:4178`).
+- **Tooling**: TypeScript (`tsc --noEmit`), Vite 7 production bundler, and automated Chromium Playwright Core (`scripts/qa.mjs` + `verify-contact.mjs` + `verify-voyage.mjs`) running against `vite preview`.
 - **Target Viewports Tested (6)**: `1920px` desktop, `1440px` desktop, `1024px` laptop, `768px` tablet, `390px` mobile, `360px` mobile.
 - **Routes Audited (23)**: `/`, `/about`, `/products`, `/products/textile-yarns`, `/products/petrochemicals`, `/products/chemicals`, `/products/minerals`, `/products/agro`, `/products/packaging`, `/products/petrochemicals/pta`, `/products/textile-yarns/cotton-yarn`, `/industries`, `/industries/synthetic-fibres`, `/industries/weaving-texturising`, `/global-network`, `/how-we-work`, `/insights`, `/careers`, `/contact`, `/request-quote`, `/request-quote?type=callback`, `/privacy-policy`, `/terms`.
-- **Total Viewport × Route Matrix Sweeps**: `6 × 23 = 138` full page audits.
+- **Total Viewport × Route Matrix Sweeps**: `6 × 23 = 138` full page audits plus targeted `6 × 2 = 12` `ContainerVoyage` verification sweeps across `/` and `/how-we-work`.
 
 ---
 
 ## 2. Build & Bundle Metrics
 
 - **TypeScript (`tsc -p tsconfig.json --noEmit`)**: **Passed** (0 errors).
-- **Production Build (`vite build`)**: **Passed** in `5.64s` (2,677 modules transformed).
+- **Production Build (`vite build`)**: **Passed** in `19.27s` (2,677 modules transformed).
   - `dist/index.html`: `1.35 kB` (gzip `0.63 kB`)
-  - `dist/assets/index-*.css`: `87.15 kB` (gzip `23.07 kB`)
+  - `dist/assets/index-*.css`: `89.09 kB` (gzip `23.69 kB`)
   - `dist/assets/vendor-*.js`: `51.52 kB` (gzip `18.22 kB`)
   - `dist/assets/motion-*.js`: `135.98 kB` (gzip `45.06 kB`)
-  - `dist/assets/index-*.js`: `438.09 kB` (gzip `131.24 kB`)
+  - `dist/assets/index-*.js`: `443.35 kB` (gzip `133.17 kB`)
 - **Desktop (`1440×900`) Homepage Load Timing (`networkidle` in local preview)**: `1406 ms` (`height: 9399px`).
 
 ---
@@ -38,8 +38,9 @@
 | **Product Detail → Auto-Quote Selection** | **Passed** | Clicking `Request a Quote for PTA` on `/products/petrochemicals/pta` opens `/request-quote?product=petrochemicals%2Fpta` and pre-selects `petrochemicals` + `pta`. |
 | **Form Validation & Honest Demo Mode** | **Passed** | Empty submit displays accessible `role="alert"` summary; valid submit displays `Validated — Not Transmitted (Demo Mode)` (verified on both `/request-quote` and `/contact`). |
 | **Direct Route Reload (`/products/petrochemicals/pta`)** | **Passed** | `page.reload()` renders full page cleanly; `vercel.json` includes SPA rewrite for Vercel deployments. |
-| **Reduced Motion (`reducedMotion: 'reduce'`)** | **Passed** | Verified immediate visibility (`opacity: 1`) without motion delay. |
-| **Console / Network Errors** | **Passed (Verified)** | Initial sweep hit a transient Windows host `ERR_NETWORK_IO_SUSPENDED` on `/contact` fonts; re-verified `/contact` cleanly with `errs: []`. |
+| **Reduced Motion (`reducedMotion: 'reduce'`)** | **Passed** | Verified immediate visibility (`opacity: 1`) without motion delay; `ContainerVoyage` switches to its calm docked visual state. |
+| **`ContainerVoyage` Quayside Timeline (`/` & `/how-we-work`)** | **Passed (12 sweeps)** | Verified `0` overflows and `0` console errors across all 6 viewports (`1920`, `1440`, `1024`, `768`, `390`, `360`), interactive Stage 03 (`Commercial Coordination`) `aria-current="step"` activation, and SVG layer order (carried containers render cleanly in front of crane frame). |
+| **Console / Network Errors** | **Passed (Verified)** | Zero runtime or console errors on `/` and `/how-we-work` across all 6 viewports and across the `verify-contact.mjs` re-check. |
 
 ---
 

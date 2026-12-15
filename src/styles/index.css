@@ -375,12 +375,205 @@
     scroll-behavior: auto;
   }
   .hero-zoom,
-  .trade-map__pulse {
+  .trade-map__pulse,
+  .voyage__beacon {
     animation: none !important;
   }
   .trade-map__lane {
     stroke-dashoffset: 0 !important;
     transition: none !important;
+  }
+}
+
+/* ---------- Container Voyage (How We Work animation from Demo 1) ---------- */
+.voyage {
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(120% 80% at 70% 100%, #0f2c52, #06142a 70%);
+  color: rgb(255 255 255 / 0.8);
+}
+.voyage--pinned {
+  height: 360vh;
+}
+.voyage__sticky {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.38fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 72px var(--gutter);
+}
+.voyage--pinned .voyage__sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  padding-block: 88px 36px;
+}
+.voyage__title {
+  font-family: var(--font-head);
+  font-size: clamp(26px, 2.7vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+.voyage__lead {
+  margin: 14px 0 22px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+.voyage__steps {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.voyage__steps li {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  transition: opacity 0.45s var(--ease);
+}
+.voyage__step-btn {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 14px;
+  width: 100%;
+  padding: 11px 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.voyage__num {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 3px;
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.voyage__step-title {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.voyage__step-text {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 3px;
+}
+.voyage--pinned .voyage__steps li {
+  opacity: 0.42;
+}
+.voyage--pinned .voyage__steps li.is-done {
+  opacity: 0.68;
+}
+.voyage--pinned .voyage__steps li.is-active {
+  opacity: 1;
+}
+.voyage--pinned .voyage__step-text {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  margin-top: 0;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.voyage--pinned .voyage__step-text > span {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 4px;
+}
+.voyage--pinned li.is-active .voyage__step-text {
+  grid-template-rows: 1fr;
+}
+.voyage__stage {
+  position: relative;
+}
+.voyage__svg {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.voyage__box,
+.voyage__trolley,
+.voyage__ship {
+  transform-box: view-box;
+  will-change: transform;
+}
+.voyage__box-num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 14px;
+  fill: #ffffff;
+}
+.voyage__box-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  fill: rgba(255, 255, 255, 0.94);
+}
+.voyage__cable {
+  stroke: #dfe6ee;
+  stroke-width: 1.5;
+}
+.voyage__lane {
+  fill: none;
+  stroke: #3ba4f2;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.voyage--pinned .voyage__lane {
+  stroke-dashoffset: 1;
+}
+.voyage__caption {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.54);
+}
+.voyage__progress {
+  position: relative;
+  height: 2px;
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.voyage__progress span {
+  position: absolute;
+  inset: 0;
+  background: #3ba4f2;
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voyage__beacon {
+    animation: voyageBlink 1.6s steps(2, jump-none) infinite;
+  }
+  @keyframes voyageBlink {
+    50% {
+      opacity: 0.2;
+    }
+  }
+}
+@media (max-width: 959px) {
+  .voyage__sticky {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 56px var(--gutter);
+  }
+  .voyage__stage {
+    order: -1;
   }
 }
 

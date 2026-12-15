@@ -17,7 +17,7 @@ import { CountUp, HeroTextReveal, ParallaxFrame, Reveal } from '@/components/Mot
 import { SectionHeading } from '@/components/SectionHeading';
 import { ProductSlider } from '@/components/ProductSlider';
 import { TradeMap } from '@/components/TradeMap';
-import { ProcessTimeline } from '@/components/ProcessTimeline';
+import { ContainerVoyage } from '@/components/ContainerVoyage';
 
 export function Home() {
   usePageMeta(
@@ -311,22 +311,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* 07 · ANIMATED FIVE-STAGE TRADING PROCESS */}
-      <section className="section-pad bg-white border-b border-[#e5e9ee]">
-        <div className="container-corporate">
-          <SectionHeading
-            eyebrow="How We Work"
-            title="Five Stages From Requirement to Delivery"
-            intro="Every transaction — whether principal trading or direct indenting — follows five structured checkpoints managed from one Singapore desk."
-            aside={
-              <Link to="/how-we-work" className="link-arrow">
-                Full Process &amp; Trade Models <ArrowRight size={15} />
-              </Link>
-            }
-          />
-          <ProcessTimeline />
-        </div>
-      </section>
+      {/* 07 · ANIMATED FIVE-STAGE TRADING PROCESS (CONTAINER VOYAGE) */}
+      <ContainerVoyage showLink />
 
       {/* 08 · INDUSTRIES SERVED WITH INTERACTIVE IMAGE CARDS */}
       <section className="section-pad bg-[#eef4f8] border-b border-[#e5e9ee]">
