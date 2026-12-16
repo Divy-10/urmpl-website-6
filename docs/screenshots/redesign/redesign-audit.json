@@ -1,0 +1,29 @@
+{
+  "viewportsTested": [
+    1920,
+    1440,
+    1280,
+    1024,
+    768,
+    430,
+    390,
+    360
+  ],
+  "overflows": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "brokenImages": [],
+  "badHeadings": [],
+  "invisibleSections": [],
+  "smallTouchTargets": [],
+  "functionalChecks": {
+    "homeNavVisible": true,
+    "aboutDropdownOpen": true,
+    "productsDropdownOpen": true,
+    "productSearchViscose": true,
+    "quoteAutoSelectPta": true,
+    "validationAlertShown": true,
+    "howWeWorkStage03": true,
+    "mobileDrawerHomeVisible": true
+  }
+}

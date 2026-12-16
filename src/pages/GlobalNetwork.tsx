@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Globe, MapPin, Phone } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { COMPANY } from '@/data/company';
 import { MARKETS, NETWORK_PRINCIPLES, REGIONS } from '@/data/network';
 import { usePageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { CtaBand } from '@/components/CtaBand';
-import { Reveal } from '@/components/Motion';
 import { TradeMap } from '@/components/TradeMap';
 
 export function GlobalNetwork() {
@@ -18,32 +17,26 @@ export function GlobalNetwork() {
   return (
     <>
       <PageHero
-        eyebrow="Global Network"
+        eyebrow="Global Presence"
         title="Connected to Markets. Anchored in Singapore."
         intro="From one headquarters in Singapore, URMPL coordinates international trading and indenting relationships across five world regions and eleven listed markets."
-        image={{
-          src: '/images/container-yard-aerial-2000.webp',
-          alt: 'Intermodal container port terminal and maritime logistics network',
-        }}
         crumbs={[{ label: 'Global Network' }]}
       />
 
-      {/* Interactive Network Map */}
-      <section className="section-pad bg-white border-b border-[#e5e9ee]">
+      {/* Interactive Light Network Map */}
+      <section className="section-pad bg-white border-b border-[#e6eaef]">
         <div className="container-corporate">
           <SectionHeading
             eyebrow="Trade Corridors"
             title="Every Trade Lane Runs Through Singapore"
-            intro="Select a region below to highlight its listed markets and trace connections from our Singapore hub."
+            intro="Filter by region below to inspect listed markets connected from our Singapore hub."
           />
-          <div className="rounded-[8px] border border-[#193b5e] bg-[#102b46] p-4 sm:p-6 md:p-7 text-white shadow-[var(--shadow)]">
-            <TradeMap idPrefix="global-network-map" />
-          </div>
+          <TradeMap theme="light" idPrefix="global-network-map" />
         </div>
       </section>
 
-      {/* Regional Breakdown */}
-      <section className="section-pad bg-[#eef4f8] border-b border-[#e5e9ee]">
+      {/* Regional Breakdown (Clean Directory Table Style) */}
+      <section className="section-pad bg-[#f8fafc] border-b border-[#e6eaef]">
         <div className="container-corporate">
           <SectionHeading
             eyebrow="Regional Coverage"
@@ -51,33 +44,33 @@ export function GlobalNetwork() {
             intro="Established buyer and producer corridors coordinated through URMPL in Singapore."
           />
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {REGIONS.map((region, idx) => {
+          <div className="divide-y divide-[#e6eaef] border-y border-[#e6eaef] bg-white rounded-[4px] border-x px-6">
+            {REGIONS.map((region) => {
               const regionMarkets = MARKETS.filter((m) => m.region === region.id);
               return (
-                <Reveal
+                <div
                   key={region.id}
-                  delay={(idx % 3) * 70}
-                  className="flex flex-col justify-between rounded-[6px] border border-[#dce4ed] bg-white p-6"
+                  className="py-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-center"
                 >
-                  <div>
-                    <span className="font-[family-name:var(--font-head)] text-[12px] font-extrabold tracking-[0.1em] text-[#1765d1] tabular">
-                      REGION 0{region.order}
+                  <div className="md:col-span-3">
+                    <span className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#175cd3] tabular">
+                      Region 0{region.order}
                     </span>
-                    <h3 className="mt-1.5 text-[20px] font-bold text-[#171b22]">{region.name}</h3>
-                    <p className="mt-2.5 text-[14px] leading-[1.62] text-[#5c6672]">
-                      {region.description}
-                    </p>
+                    <h3 className="mt-0.5 text-[18px] font-semibold text-[#0d2238]">{region.name}</h3>
                   </div>
 
-                  <div className="mt-5 border-t border-[#e5e9ee] pt-4 flex flex-wrap gap-2">
+                  <p className="md:col-span-5 text-[14px] leading-[1.6] text-[#5b6674]">
+                    {region.description}
+                  </p>
+
+                  <div className="md:col-span-4 flex flex-wrap gap-2 md:justify-end">
                     {regionMarkets.map((m) => (
                       <span
                         key={m.id}
-                        className={`rounded-[3px] px-2.5 py-1 text-[12.5px] font-semibold ${
+                        className={`rounded-[3px] px-2.5 py-1 text-[12.5px] font-medium ${
                           m.type === 'hub'
-                            ? 'bg-[#1765d1] text-white'
-                            : 'bg-[#e8f0fb] text-[#102b46]'
+                            ? 'bg-[#0d2238] text-white'
+                            : 'bg-[#f3f6f9] text-[#0d2238] border border-[#e6eaef]'
                         }`}
                       >
                         {m.name}
@@ -85,84 +78,77 @@ export function GlobalNetwork() {
                       </span>
                     ))}
                   </div>
-                </Reveal>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Singapore Hub Spotlight */}
-      <section className="section-pad bg-white border-b border-[#e5e9ee]">
-        <div className="container-corporate grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-          <Reveal className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[6px] border border-[#dce4ed] bg-[#102b46] shadow-[var(--shadow)]">
+      {/* Singapore Hub & Network Principles */}
+      <section className="section-pad bg-white">
+        <div className="container-corporate space-y-14">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6 overflow-hidden rounded-[4px] border border-[#e6eaef] bg-[#f8fafc]">
               <img
                 src="/images/port-city-blue-hour-2000.webp"
                 alt="Singapore commercial port skyline"
-                loading="lazy"
+                loading="eager"
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>
-          </Reveal>
 
-          <Reveal delay={100} className="lg:col-span-6 space-y-5">
-            <p className="eyebrow">Singapore Hub</p>
-            <h2>Where Every Trade Is Coordinated</h2>
-            <p className="text-[15.5px] leading-[1.7] text-[#39424e]">
-              United Raw Material Pte. Ltd. is registered and headquartered at Vertex in Singapore,
-              providing centralized contract execution, documentation review, and time-zone
-              coordination between producers and industrial buyers.
-            </p>
-            <ul className="space-y-3 text-[14.5px] text-[#39424e] list-none p-0 m-0">
-              <li className="flex items-start gap-2.5">
-                <MapPin size={17} className="mt-0.5 shrink-0 text-[#1765d1]" aria-hidden="true" />
-                <span>{COMPANY.addressShort}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Globe size={17} className="shrink-0 text-[#1765d1]" aria-hidden="true" />
-                <span className="tabular">{COMPANY.coordinates}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone size={17} className="shrink-0 text-[#1765d1]" aria-hidden="true" />
-                <a href={COMPANY.phoneHref} className="font-semibold text-[#102b46] hover:text-[#1765d1]">
-                  {COMPANY.phone}
-                </a>
-              </li>
-            </ul>
-            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-              <Link to="/request-quote" className="btn btn--primary">
-                Request a Quote <ArrowRight size={16} />
-              </Link>
-              <Link to="/contact" className="btn btn--outline">
-                Contact Singapore Office
-              </Link>
+            <div className="lg:col-span-6 space-y-4">
+              <p className="eyebrow">Singapore Hub</p>
+              <h2>Where Every Trade Is Coordinated</h2>
+              <p className="text-[15px] leading-[1.7] text-[#434e5c]">
+                Registered and headquartered at Vertex in Singapore, URMPL provides centralized
+                contract execution, documentation verification, and time-zone coordination between
+                producers and buyers.
+              </p>
+              <dl className="divide-y divide-[#e6eaef] border-y border-[#e6eaef] text-[14px]">
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#626e7d]">Office</dt>
+                  <dd className="font-medium text-[#0d2238] text-right">{COMPANY.addressShort}</dd>
+                </div>
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#626e7d]">Coordinates</dt>
+                  <dd className="tabular text-[#0d2238] text-right">{COMPANY.coordinates}</dd>
+                </div>
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#626e7d]">Telephone</dt>
+                  <dd className="text-right">
+                    <a href={COMPANY.phoneHref} className="font-semibold text-[#175cd3] hover:underline">
+                      {COMPANY.phone}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+              <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+                <Link to="/request-quote" className="btn btn--primary">
+                  Request a Quote <ArrowRight size={15} />
+                </Link>
+                <Link to="/contact" className="link-arrow justify-center sm:justify-start">
+                  Contact Singapore Office <ArrowRight size={14} />
+                </Link>
+              </div>
             </div>
-          </Reveal>
-        </div>
-      </section>
+          </div>
 
-      {/* Network Principles */}
-      <section className="section-pad bg-[#eef4f8]">
-        <div className="container-corporate">
-          <SectionHeading
-            eyebrow="In Practice"
-            title="What Our Network Means for Buyers & Producers"
-          />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {NETWORK_PRINCIPLES.map((p, idx) => (
-              <Reveal
-                key={p.title}
-                delay={idx * 70}
-                className="rounded-[6px] border border-[#dce4ed] bg-white p-6"
-              >
-                <span className="font-[family-name:var(--font-head)] text-[13px] font-extrabold text-[#1765d1] tabular">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-2 text-[17.5px] font-bold text-[#171b22]">{p.title}</h3>
-                <p className="mt-2 text-[14px] leading-[1.62] text-[#5c6672]">{p.text}</p>
-              </Reveal>
-            ))}
+          <div className="border-t border-[#e6eaef] pt-12">
+            <SectionHeading
+              eyebrow="In Practice"
+              title="What Our Network Means for Buyers & Producers"
+            />
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+              {NETWORK_PRINCIPLES.map((p, idx) => (
+                <div key={p.title} className="border-t border-[#cfd7e2] pt-4">
+                  <span className="text-[12px] font-semibold text-[#175cd3] tabular">0{idx + 1}</span>
+                  <h3 className="mt-1.5 text-[17px] font-semibold text-[#0d2238]">{p.title}</h3>
+                  <p className="mt-1.5 text-[14px] leading-[1.62] text-[#5b6674]">{p.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

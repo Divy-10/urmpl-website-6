@@ -6,16 +6,20 @@ import { arcPath, MAP_HEIGHT, MAP_WIDTH, project } from '@/lib/geo';
 export function TradeMap({
   interactive = true,
   compact = false,
+  theme = 'light',
   idPrefix = 'urmpl-map',
 }: {
   interactive?: boolean;
   compact?: boolean;
+  theme?: 'light' | 'dark';
   idPrefix?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [drawn, setDrawn] = useState(false);
   const [region, setRegion] = useState<string | null>(null);
   const [hoveredMarket, setHoveredMarket] = useState<string | null>(null);
+
+  const isDark = theme === 'dark';
 
   useEffect(() => {
     const el = ref.current;
@@ -27,7 +31,7 @@ export function TradeMap({
           io.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.1 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -61,17 +65,23 @@ export function TradeMap({
   const activeRegionObj = REGIONS.find((r) => r.id === region);
 
   return (
-    <div ref={ref} className={`trade-map ${drawn ? 'is-drawn' : ''}`}>
+    <div ref={ref} className={`trade-map ${isDark ? 'trade-map--dark' : ''} ${drawn ? 'is-drawn' : ''}`}>
       {interactive && (
-        <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter trade network by region">
+        <div
+          className="mb-4 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter trade network by region"
+        >
           <button
             type="button"
             aria-pressed={region === null}
             onClick={() => setRegion(null)}
             className={`min-h-[38px] rounded-[4px] border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
               region === null
-                ? 'border-[#3ba4f2] bg-[#3ba4f2] text-[#081525]'
-                : 'border-white/20 bg-white/5 text-white/85 hover:border-white/40 hover:text-white'
+                ? 'border-[#175cd3] bg-[#175cd3] text-white'
+                : isDark
+                  ? 'border-white/20 bg-white/5 text-white/85 hover:border-white/40'
+                  : 'border-[#cfd7e2] bg-white text-[#0d2238] hover:border-[#175cd3]'
             }`}
           >
             All Regions
@@ -86,8 +96,10 @@ export function TradeMap({
                 onClick={() => setRegion(active ? null : r.id)}
                 className={`min-h-[38px] rounded-[4px] border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'border-[#3ba4f2] bg-[#3ba4f2] text-[#081525]'
-                    : 'border-white/20 bg-white/5 text-white/85 hover:border-white/40 hover:text-white'
+                    ? 'border-[#175cd3] bg-[#175cd3] text-white'
+                    : isDark
+                      ? 'border-white/20 bg-white/5 text-white/85 hover:border-white/40'
+                      : 'border-[#cfd7e2] bg-white text-[#0d2238] hover:border-[#175cd3]'
                 }`}
               >
                 {r.name}
@@ -97,7 +109,13 @@ export function TradeMap({
         </div>
       )}
 
-      <div className="relative rounded-[6px] border border-white/12 bg-[#0a1d31]/80 p-3 md:p-5">
+      <div
+        className={`relative rounded-[4px] border p-3 md:p-5 ${
+          isDark
+            ? 'border-white/12 bg-[#0a1d31]/80'
+            : 'border-[#e6eaef] bg-white'
+        }`}
+      >
         <svg
           viewBox={`0 40 ${MAP_WIDTH} ${MAP_HEIGHT - 40}`}
           role="img"
@@ -111,11 +129,16 @@ export function TradeMap({
           </title>
           <defs>
             <pattern id={`${idPrefix}-dots`} width="5" height="5" patternUnits="userSpaceOnUse">
-              <circle cx="2.5" cy="2.5" r="1.05" fill="rgba(190, 218, 245, 0.28)" />
+              <circle
+                cx="2.5"
+                cy="2.5"
+                r="1.05"
+                fill={isDark ? 'rgba(190, 218, 245, 0.28)' : 'rgba(13, 34, 56, 0.16)'}
+              />
             </pattern>
             <radialGradient id={`${idPrefix}-glow`}>
-              <stop offset="0" stopColor="#3ba4f2" stopOpacity="0.6" />
-              <stop offset="1" stopColor="#3ba4f2" stopOpacity="0" />
+              <stop offset="0" stopColor="#175cd3" stopOpacity={isDark ? '0.6' : '0.24'} />
+              <stop offset="1" stopColor="#175cd3" stopOpacity="0" />
             </radialGradient>
           </defs>
 
@@ -148,15 +171,15 @@ export function TradeMap({
                 key={m.id}
                 onMouseEnter={() => setHoveredMarket(m.id)}
                 onMouseLeave={() => setHoveredMarket(null)}
-                style={{ opacity: dimmed ? 0.28 : 1, transition: 'opacity 0.25s ease' }}
+                style={{ opacity: dimmed ? 0.25 : 1, transition: 'opacity 0.22s ease' }}
                 className="cursor-pointer"
               >
                 <circle
                   cx={xy[0]}
                   cy={xy[1]}
                   r={hot ? 5 : 3.4}
-                  fill={hot ? '#9fd3fa' : '#ffffff'}
-                  stroke="#0a1d31"
+                  fill={hot ? '#175cd3' : isDark ? '#ffffff' : '#0d2238'}
+                  stroke={isDark ? '#0a1d31' : '#ffffff'}
                   strokeWidth="1.2"
                 />
                 {!compact && (
@@ -170,7 +193,15 @@ export function TradeMap({
                           ? 'start'
                           : 'middle'
                     }
-                    fill={hot ? '#ffffff' : 'rgba(225, 238, 250, 0.86)'}
+                    fill={
+                      isDark
+                        ? hot
+                          ? '#ffffff'
+                          : 'rgba(225, 238, 250, 0.86)'
+                        : hot
+                          ? '#0d2238'
+                          : '#434e5c'
+                    }
                     fontSize="10.5"
                     fontWeight={hot ? '700' : '500'}
                     fontFamily="Inter, system-ui, sans-serif"
@@ -185,12 +216,12 @@ export function TradeMap({
           {/* Singapore Hub */}
           <circle cx={hubXY[0]} cy={hubXY[1]} r="28" fill={`url(#${idPrefix}-glow)`} />
           <circle cx={hubXY[0]} cy={hubXY[1]} r="5" className="trade-map__pulse" />
-          <circle cx={hubXY[0]} cy={hubXY[1]} r="5.2" fill="#3ba4f2" stroke="#ffffff" strokeWidth="1.6" />
+          <circle cx={hubXY[0]} cy={hubXY[1]} r="5.2" fill="#175cd3" stroke="#ffffff" strokeWidth="1.8" />
           <text
             x={hubXY[0]}
             y={hubXY[1] + 18}
             textAnchor="middle"
-            fill="#ffffff"
+            fill={isDark ? '#ffffff' : '#0d2238'}
             fontSize="11.5"
             fontWeight="700"
             fontFamily="Manrope, Inter, sans-serif"
@@ -199,40 +230,48 @@ export function TradeMap({
           </text>
         </svg>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5 text-[12.5px] text-[#9fb7cf]">
+        <div
+          className={`mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3.5 text-[12px] ${
+            isDark ? 'border-white/10 text-[#9fb7cf]' : 'border-[#e6eaef] text-[#626e7d]'
+          }`}
+        >
           <div className="flex flex-wrap items-center gap-5">
             <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#3ba4f2] ring-2 ring-white/50" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#175cd3] ring-2 ring-[#175cd3]/25" />
               Singapore Hub
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-white" />
+              <span className={`h-2 w-2 rounded-full ${isDark ? 'bg-white' : 'bg-[#0d2238]'}`} />
               Listed Market
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="h-[2px] w-4 bg-[#3ba4f2]" />
+              <span className="h-[2px] w-4 bg-[#175cd3]" />
               Network Link
             </span>
           </div>
-          <p className="text-[12px] text-[#8da5bd]">
-            Illustrative network links from published data — not live vessel tracking.
-          </p>
+          <p>Illustrative network links from published data — not live vessel tracking.</p>
         </div>
       </div>
 
       {interactive && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-white/10 bg-white/[0.04] px-4 py-3 text-[13.5px]">
+        <div
+          className={`mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border px-4 py-3 text-[13px] ${
+            isDark
+              ? 'border-white/10 bg-white/[0.04]'
+              : 'border-[#e6eaef] bg-white'
+          }`}
+        >
           <div>
-            <span className="font-semibold text-white">
+            <span className={`font-semibold ${isDark ? 'text-white' : 'text-[#0d2238]'}`}>
               {activeRegionObj ? activeRegionObj.name : 'All Listed Markets (11)'}:
             </span>{' '}
-            <span className="text-[#bdd0e3]">
+            <span className={isDark ? 'text-[#bdd0e3]' : 'text-[#434e5c]'}>
               {activeRegionObj
                 ? activeRegionObj.description
                 : 'Connected across five regions from our Singapore headquarters.'}
             </span>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {visibleMarkets.map((m) => (
               <button
                 key={m.id}
@@ -244,8 +283,12 @@ export function TradeMap({
                 onBlur={() => setHoveredMarket(null)}
                 className={`min-h-[36px] rounded-[4px] border px-3 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer ${
                   hoveredMarket === m.id
-                    ? 'border-[#3ba4f2] bg-[#3ba4f2]/20 text-white'
-                    : 'border-white/15 bg-white/5 text-[#d4e2f0] hover:border-white/35'
+                    ? isDark
+                      ? 'border-[#3ba4f2] bg-[#3ba4f2]/20 text-white'
+                      : 'border-[#175cd3] bg-[#eef4fc] text-[#175cd3]'
+                    : isDark
+                      ? 'border-white/15 bg-white/5 text-[#d4e2f0]'
+                      : 'border-[#e6eaef] bg-[#f8fafc] text-[#434e5c] hover:border-[#175cd3]'
                 }`}
               >
                 {m.name}

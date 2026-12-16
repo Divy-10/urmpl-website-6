@@ -32,21 +32,20 @@ export function Insights() {
     <>
       <PageHero
         eyebrow="Insights & Trade Notes"
-        title="Practical Notes on International Raw Material Trade"
-        intro="Background perspectives on sourcing, indenting workflows, technical specifications, and documentation — written for industrial buyers and partners."
-        image={{
-          src: '/images/polyester-filament-1800.webp',
-          alt: 'Continuous polyester filament yarns in industrial production',
-        }}
-        crumbs={[{ label: 'Insights' }]}
+        title="Practical Notes on International Trade"
+        intro="Background perspectives on sourcing, indenting workflows, technical specifications, and shipping documentation prepared for industrial buyers."
+        crumbs={[
+          { label: 'Global Presence', to: '/global-network' },
+          { label: 'Insights' },
+        ]}
       />
 
-      {/* Filter & Accordion Reader */}
-      <section className="section-pad bg-white">
+      {/* Filter & Clean Accordion Reader */}
+      <section className="section-pad bg-white border-b border-[#e6eaef]">
         <div className="container-corporate grid grid-cols-1 gap-10 lg:grid-cols-12">
           <aside className="lg:col-span-4 space-y-5">
             <div>
-              <p className="eyebrow">Filter by Topic</p>
+              <p className="eyebrow">Topics</p>
               <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter insights by topic">
                 {tags.map((t) => {
                   const active = filter === t;
@@ -61,10 +60,10 @@ export function Insights() {
                         const first = INSIGHTS.find((a) => t === 'All' || a.tag === t);
                         if (first) setOpenId(first.id);
                       }}
-                      className={`min-h-[38px] rounded-[4px] border px-3.5 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-[38px] rounded-[4px] border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#1765d1] bg-[#1765d1] text-white'
-                          : 'border-[#d6dfe8] bg-white text-[#39424e] hover:border-[#1765d1]'
+                          ? 'border-[#175cd3] bg-[#175cd3] text-white'
+                          : 'border-[#cfd7e2] bg-white text-[#434e5c] hover:border-[#0d2238]'
                       }`}
                     >
                       {t}
@@ -74,59 +73,47 @@ export function Insights() {
               </div>
             </div>
 
-            <div className="rounded-[6px] border border-[#e5e9ee] bg-[#f6f9fc] p-5 text-[13.5px] leading-[1.6] text-[#5c6672]">
+            <p className="border-t border-[#e6eaef] pt-4 text-[13px] leading-[1.65] text-[#626e7d]">
               These trade notes provide general operational context only and do not constitute
               legal, financial, or customs advice.
-            </div>
+            </p>
           </aside>
 
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-8 divide-y divide-[#e6eaef] border-y border-[#e6eaef]">
             {filtered.map((article) => {
               const isOpen = openId === article.id;
               return (
-                <article
-                  key={article.id}
-                  className={`rounded-[6px] border transition-colors ${
-                    isOpen ? 'border-[#1765d1] bg-white shadow-[var(--shadow-sm)]' : 'border-[#e5e9ee] bg-[#fafcfe]'
-                  }`}
-                >
+                <article key={article.id}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`insight-body-${article.id}`}
                     onClick={() => setOpenId(isOpen ? '' : article.id)}
-                    className="flex w-full items-start justify-between gap-4 p-6 text-left bg-transparent border-0 cursor-pointer"
+                    className="flex w-full items-start justify-between gap-4 py-6 text-left bg-transparent border-0 cursor-pointer"
                   >
                     <div>
-                      <div className="flex items-center gap-3 text-[12px] font-semibold">
-                        <span className="rounded-[3px] bg-[#e8f0fb] px-2.5 py-0.5 text-[#1765d1]">
-                          {article.tag}
-                        </span>
-                        <span className="text-[#5c6672]">{article.readTime}</span>
-                      </div>
-                      <h2 className="mt-2.5 text-[20px] font-bold text-[#171b22]">
+                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#175cd3]">
+                        {article.tag} · <span className="text-[#626e7d]">{article.readTime}</span>
+                      </p>
+                      <h2 className="mt-1.5 text-[19.5px] font-semibold text-[#0d2238]">
                         {article.title}
                       </h2>
-                      <p className="mt-1.5 text-[14.5px] leading-[1.6] text-[#5c6672]">
+                      <p className="mt-1.5 text-[14.5px] leading-[1.62] text-[#5b6674]">
                         {article.summary}
                       </p>
                     </div>
                     <span
                       aria-hidden="true"
-                      className={`mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                        isOpen
-                          ? 'border-[#1765d1] bg-[#1765d1] text-white'
-                          : 'border-[#d6dfe8] bg-white text-[#102b46]'
-                      }`}
+                      className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#cfd7e2] text-[#0d2238]"
                     >
-                      {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+                      {isOpen ? <Minus size={15} /> : <Plus size={15} />}
                     </span>
                   </button>
 
                   {isOpen && (
                     <div
                       id={`insight-body-${article.id}`}
-                      className="border-t border-[#eef2f6] px-6 pb-6 pt-4 space-y-3 text-[15px] leading-[1.72] text-[#39424e]"
+                      className="pb-6 space-y-3 text-[15px] leading-[1.74] text-[#434e5c]"
                     >
                       {article.body.map((para) => (
                         <p key={para.slice(0, 24)}>{para}</p>
@@ -141,24 +128,19 @@ export function Insights() {
       </section>
 
       {/* Editorial Streams */}
-      <section className="section-pad--tight bg-[#eef4f8] border-t border-[#e5e9ee]">
+      <section className="section-pad--tight bg-[#f8fafc]">
         <div className="container-corporate">
           <SectionHeading
             eyebrow="Editorial Streams"
             title="Three Core Knowledge Areas"
-            intro="Additional market updates and company notices will be published under these streams as confirmed by management."
+            intro="Additional market notes and company notices are organised across these areas."
           />
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {INSIGHT_STREAMS.map((s, idx) => (
-              <div
-                key={s.id}
-                className="rounded-[6px] border border-[#dce4ed] bg-white p-6"
-              >
-                <span className="font-[family-name:var(--font-head)] text-[12px] font-extrabold text-[#1765d1] tabular">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-1.5 text-[18px] font-bold text-[#171b22]">{s.title}</h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#5c6672]">{s.description}</p>
+              <div key={s.id} className="border-t border-[#cfd7e2] pt-4">
+                <span className="text-[12px] font-semibold text-[#175cd3] tabular">0{idx + 1}</span>
+                <h3 className="mt-1 text-[17px] font-semibold text-[#0d2238]">{s.title}</h3>
+                <p className="mt-1.5 text-[14px] leading-[1.6] text-[#5b6674]">{s.description}</p>
               </div>
             ))}
           </div>

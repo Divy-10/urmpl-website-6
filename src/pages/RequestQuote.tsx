@@ -1,11 +1,10 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { Check, Phone } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { COMPANY } from '@/data/company';
 import { ENQUIRY_CHECKLIST } from '@/data/content';
 import { usePageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/PageHero';
 import { EnquiryForm } from '@/components/EnquiryForm';
-import { Reveal } from '@/components/Motion';
 
 export function RequestQuote() {
   const [params] = useSearchParams();
@@ -35,29 +34,29 @@ export function RequestQuote() {
       <section className="section-pad bg-white">
         <div className="container-corporate grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Sidebar guidance */}
-          <aside className="lg:col-span-4 space-y-5">
-            <Reveal className="rounded-[6px] border border-[#e5e9ee] bg-[#f6f9fc] p-6">
-              <h2 className="text-[18px] font-bold text-[#102b46]">
+          <aside className="lg:col-span-4 space-y-6">
+            <div className="rounded-[4px] border border-[#e6eaef] bg-[#f8fafc] p-6">
+              <h2 className="text-[17px] font-semibold text-[#0d2238]">
                 {isCallback ? 'Prefer to Call Directly?' : 'What to Include'}
               </h2>
               {isCallback ? (
-                <p className="mt-2 text-[14.5px] leading-[1.65] text-[#39424e]">
+                <p className="mt-2 text-[14.5px] leading-[1.65] text-[#434e5c]">
                   Speak directly with our Singapore office during business hours on{' '}
-                  <a href={COMPANY.phoneHref} className="font-bold text-[#1765d1] hover:underline">
+                  <a href={COMPANY.phoneHref} className="font-semibold text-[#175cd3] hover:underline">
                     {COMPANY.phone}
                   </a>
                   .
                 </p>
               ) : (
-                <ul className="mt-4 space-y-3 list-none p-0 m-0">
+                <ul className="mt-4 space-y-2.5 list-none p-0 m-0">
                   {ENQUIRY_CHECKLIST.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-[13.5px] leading-[1.55] text-[#39424e]"
+                      className="flex items-start gap-2.5 text-[13.5px] leading-[1.55] text-[#434e5c]"
                     >
                       <Check
-                        size={16}
-                        className="mt-0.5 shrink-0 text-[#1765d1]"
+                        size={15}
+                        className="mt-0.5 shrink-0 text-[#175cd3]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -65,39 +64,33 @@ export function RequestQuote() {
                   ))}
                 </ul>
               )}
-            </Reveal>
+            </div>
 
-            <Reveal
-              delay={80}
-              className="rounded-[6px] border border-[#e5e9ee] bg-white p-6 space-y-2.5"
-            >
-              <div className="flex items-center gap-2.5 text-[#1765d1]">
-                <Phone size={18} aria-hidden="true" />
-                <span className="text-[12px] font-bold uppercase tracking-[0.08em]">
-                  Singapore Desk
-                </span>
-              </div>
+            <div className="rounded-[4px] border border-[#e6eaef] bg-white p-6 space-y-2">
+              <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#626e7d]">
+                Singapore Desk
+              </p>
               <a
                 href={COMPANY.phoneHref}
-                className="block font-[family-name:var(--font-head)] text-[20px] font-extrabold text-[#102b46] hover:text-[#1765d1]"
+                className="block font-[family-name:var(--font-head)] text-[19px] font-bold text-[#0d2238] hover:text-[#175cd3] tabular"
               >
                 {COMPANY.phone}
               </a>
-              <p className="text-[13.5px] text-[#5c6672]">{COMPANY.addressShort}</p>
-            </Reveal>
+              <p className="text-[13px] text-[#5b6674]">{COMPANY.addressShort}</p>
+            </div>
 
-            <div className="pt-1">
+            <div>
               {isCallback ? (
                 <Link
                   to="/request-quote"
-                  className="text-[14px] font-semibold text-[#1765d1] hover:underline"
+                  className="text-[13.5px] font-semibold text-[#175cd3] hover:underline"
                 >
                   Switch to Full Product Quote Form →
                 </Link>
               ) : (
                 <Link
                   to="/request-quote?type=callback"
-                  className="text-[14px] font-semibold text-[#1765d1] hover:underline"
+                  className="text-[13.5px] font-semibold text-[#175cd3] hover:underline"
                 >
                   Request a Phone Callback Instead →
                 </Link>

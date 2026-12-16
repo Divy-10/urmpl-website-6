@@ -1,89 +1,58 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import {
-  ArrowRight,
-  ChevronDown,
-  MapPin,
-  Menu,
-  Phone,
-  PhoneCall,
-  X,
-} from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { COMPANY, PRIMARY_NAV } from '@/data/company';
-import { PRODUCTS, VERTICALS } from '@/data/catalog';
+import { VERTICALS } from '@/data/catalog';
 import { BrandLogo } from './BrandLogo';
 
-function TopBar() {
-  return (
-    <div className="bg-[#0b131d] text-[12.5px] text-white/80">
-      <div className="container-corporate flex min-h-[38px] items-center justify-between gap-4">
-        <div className="flex items-center gap-6">
-          <a
-            href={COMPANY.phoneHref}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-white transition-colors"
-          >
-            <Phone size={13} aria-hidden="true" />
-            <span>{COMPANY.phone}</span>
-          </a>
-          <span className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap">
-            <MapPin size={13} aria-hidden="true" />
-            <span>{COMPANY.addressShort}</span>
-          </span>
-        </div>
-        <div className="flex items-center gap-5">
-          <span className="hidden lg:inline-flex items-center whitespace-nowrap tabular text-white/70">
-            UEN {COMPANY.uen}
-          </span>
-          <Link
-            to="/request-quote?type=callback"
-            className="inline-flex items-center gap-1.5 font-semibold text-white whitespace-nowrap lg:border-l lg:border-white/20 lg:pl-5 hover:text-[#9fd3fa] transition-colors"
-          >
-            <PhoneCall size={13} aria-hidden="true" />
-            <span className="border-b border-white/40">Request a Callback</span>
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
+type OpenMenuKey = null | 'about' | 'products' | 'global';
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<OpenMenuKey>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
 
   const { pathname } = useLocation();
   const reduced = useReducedMotion();
-  const megaContainerRef = useRef<HTMLDivElement>(null);
+  const navWrapRef = useRef<HTMLDivElement>(null);
   const drawerPanelRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<number | null>(null);
-  const hoverOpenedAtRef = useRef<number>(0);
+  const hoverOpenedRef = useRef<{ key: OpenMenuKey; ts: number }>({ key: null, ts: 0 });
 
+  const isHomeActive = pathname === '/';
+  const isAboutActive =
+    pathname.startsWith('/about') ||
+    pathname.startsWith('/how-we-work') ||
+    pathname.startsWith('/industries') ||
+    pathname.startsWith('/careers');
   const isProductsActive = pathname.startsWith('/products');
+  const isGlobalActive =
+    pathname.startsWith('/global-network') || pathname.startsWith('/insights');
 
   useEffect(() => {
-    setMegaOpen(false);
+    setOpenMenu(null);
     setDrawerOpen(false);
+    setMobileSection(null);
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    if (!megaOpen) return;
+    if (!openMenu) return;
     const onDoc = (e: MouseEvent) => {
-      if (megaContainerRef.current && !megaContainerRef.current.contains(e.target as Node)) {
-        setMegaOpen(false);
+      if (navWrapRef.current && !navWrapRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMegaOpen(false);
+      if (e.key === 'Escape') setOpenMenu(null);
     };
     document.addEventListener('mousedown', onDoc);
     document.addEventListener('keydown', onKey);
@@ -91,7 +60,7 @@ export function Header() {
       document.removeEventListener('mousedown', onDoc);
       document.removeEventListener('keydown', onKey);
     };
-  }, [megaOpen]);
+  }, [openMenu]);
 
   useEffect(() => {
     document.body.classList.toggle('no-scroll', drawerOpen);
@@ -110,242 +79,284 @@ export function Header() {
     };
   }, [drawerOpen]);
 
-  const openMega = () => {
+  const scheduleOpen = (key: OpenMenuKey) => {
     if (closeTimerRef.current) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
-    if (!megaOpen) {
-      hoverOpenedAtRef.current = Date.now();
-      setMegaOpen(true);
-    }
+    setOpenMenu((cur) => {
+      if (cur !== key) {
+        hoverOpenedRef.current = { key, ts: Date.now() };
+      }
+      return key;
+    });
   };
 
-  const scheduleCloseMega = () => {
+  const toggleMenu = (key: OpenMenuKey) => {
+    setOpenMenu((cur) => {
+      if (
+        cur === key &&
+        hoverOpenedRef.current.key === key &&
+        Date.now() - hoverOpenedRef.current.ts < 500
+      ) {
+        return key;
+      }
+      return cur === key ? null : key;
+    });
+  };
+
+  const scheduleClose = () => {
     if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = window.setTimeout(() => setMegaOpen(false), 140);
+    closeTimerRef.current = window.setTimeout(() => setOpenMenu(null), 130);
   };
 
-  const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 8);
+  const aboutGroup = PRIMARY_NAV.find((n) => n.to === '/about');
+  const globalGroup = PRIMARY_NAV.find((n) => n.to === '/global-network');
 
   return (
     <>
-      <TopBar />
       <header
-        ref={megaContainerRef}
-        className={`sticky top-0 z-50 border-b bg-white/98 backdrop-blur-sm transition-all duration-300 ${
-          scrolled
-            ? 'border-[#e5e9ee] shadow-[0_8px_24px_-16px_rgba(16,43,70,0.28)]'
-            : 'border-[#e5e9ee]/70'
+        ref={navWrapRef}
+        className={`sticky top-0 z-50 border-b bg-white/98 backdrop-blur-sm transition-colors duration-200 ${
+          scrolled ? 'border-[#dfe5ed]' : 'border-[#e6eaef]'
         }`}
       >
-        <div
-          className={`container-corporate flex items-center justify-between gap-4 transition-[height] duration-300 ${
-            scrolled ? 'h-[66px]' : 'h-[76px]'
-          }`}
-        >
+        <div className="container-corporate flex h-[72px] items-center justify-between gap-6">
           <BrandLogo />
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
-            <ul className="flex items-center gap-0.5 list-none m-0 p-0">
-              {PRIMARY_NAV.map((item) => {
-                if (item.to === '/products') {
-                  return (
-                    <li
-                      key={item.to}
-                      onMouseEnter={openMega}
-                      onMouseLeave={scheduleCloseMega}
-                      className="relative"
-                    >
-                      <button
-                        type="button"
-                        aria-expanded={megaOpen}
-                        aria-haspopup="true"
-                        onClick={() => {
-                          if (Date.now() - hoverOpenedAtRef.current < 450) {
-                            return;
-                          }
-                          setMegaOpen((o) => !o);
-                        }}
-                        className={`group relative inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-2.5 text-[13.5px] xl:text-[14px] whitespace-nowrap transition-colors cursor-pointer bg-transparent border-0 ${
-                          isProductsActive || megaOpen
-                            ? 'font-semibold text-[#1765d1]'
-                            : 'font-medium text-[#171b22] hover:text-[#1765d1]'
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        <ChevronDown
-                          size={14}
-                          aria-hidden="true"
-                          className={`transition-transform duration-200 ${megaOpen ? 'rotate-180' : ''}`}
-                        />
-                        <span
-                          aria-hidden="true"
-                          className={`absolute left-2.5 right-2.5 xl:left-3.5 xl:right-3.5 bottom-0.5 h-[2px] bg-[#1765d1] transition-transform duration-200 origin-left ${
-                            isProductsActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                          }`}
-                        />
-                      </button>
-                    </li>
-                  );
-                }
+          {/* Streamlined Primary Desktop Navigation */}
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center">
+            <ul className="flex items-center gap-1 list-none m-0 p-0">
+              {/* 1. Home */}
+              <li>
+                <NavLink
+                  to="/"
+                  end
+                  className={`inline-flex items-center px-3 py-2 text-[14px] whitespace-nowrap transition-colors ${
+                    isHomeActive
+                      ? 'font-semibold text-[#175cd3]'
+                      : 'font-medium text-[#18202c] hover:text-[#175cd3]'
+                  }`}
+                >
+                  Home
+                </NavLink>
+              </li>
 
-                return (
-                  <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      className={({ isActive }) =>
-                        `group relative inline-flex items-center px-2.5 xl:px-3.5 py-2.5 text-[13.5px] xl:text-[14px] whitespace-nowrap transition-colors ${
-                          isActive
-                            ? 'font-semibold text-[#1765d1]'
-                            : 'font-medium text-[#171b22] hover:text-[#1765d1]'
-                        }`
-                      }
+              {/* 2. About Us (compact dropdown) */}
+              <li
+                className="relative"
+                onMouseEnter={() => scheduleOpen('about')}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === 'about'}
+                  aria-haspopup="true"
+                  onClick={() => toggleMenu('about')}
+                  className={`inline-flex items-center gap-1 px-3 py-2 text-[14px] whitespace-nowrap transition-colors bg-transparent border-0 cursor-pointer ${
+                    isAboutActive || openMenu === 'about'
+                      ? 'font-semibold text-[#175cd3]'
+                      : 'font-medium text-[#18202c] hover:text-[#175cd3]'
+                  }`}
+                >
+                  <span>About Us</span>
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`transition-transform duration-150 ${
+                      openMenu === 'about' ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {openMenu === 'about' && aboutGroup?.children && (
+                    <motion.div
+                      initial={reduced ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                      transition={{ duration: 0.14 }}
+                      className="absolute left-0 top-full mt-1 w-[270px] rounded-[4px] border border-[#e6eaef] bg-white p-2 shadow-[var(--shadow)]"
                     >
-                      {({ isActive }) => (
-                        <>
-                          <span>{item.label}</span>
-                          <span
-                            aria-hidden="true"
-                            className={`absolute left-2.5 right-2.5 xl:left-3.5 xl:right-3.5 bottom-0.5 h-[2px] bg-[#1765d1] transition-transform duration-200 origin-left ${
-                              isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                            }`}
-                          />
-                        </>
-                      )}
-                    </NavLink>
-                  </li>
-                );
-              })}
+                      {aboutGroup.children.map((child) => (
+                        <Link
+                          key={child.to}
+                          to={child.to}
+                          onClick={() => setOpenMenu(null)}
+                          className="block rounded-[4px] px-3 py-2.5 hover:bg-[#f8fafc] transition-colors group"
+                        >
+                          <span className="block text-[13.5px] font-semibold text-[#0d2238] group-hover:text-[#175cd3]">
+                            {child.label}
+                          </span>
+                          {child.description && (
+                            <span className="block mt-0.5 text-[12px] leading-snug text-[#626e7d]">
+                              {child.description}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+
+              {/* 3. Products (clean compact dropdown) */}
+              <li
+                className="relative"
+                onMouseEnter={() => scheduleOpen('products')}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === 'products'}
+                  aria-haspopup="true"
+                  onClick={() => toggleMenu('products')}
+                  className={`inline-flex items-center gap-1 px-3 py-2 text-[14px] whitespace-nowrap transition-colors bg-transparent border-0 cursor-pointer ${
+                    isProductsActive || openMenu === 'products'
+                      ? 'font-semibold text-[#175cd3]'
+                      : 'font-medium text-[#18202c] hover:text-[#175cd3]'
+                  }`}
+                >
+                  <span>Products</span>
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`transition-transform duration-150 ${
+                      openMenu === 'products' ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {openMenu === 'products' && (
+                    <motion.div
+                      initial={reduced ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                      transition={{ duration: 0.14 }}
+                      className="absolute left-0 top-full mt-1 w-[300px] rounded-[4px] border border-[#e6eaef] bg-white p-2 shadow-[var(--shadow)]"
+                    >
+                      <Link
+                        to="/products"
+                        onClick={() => setOpenMenu(null)}
+                        className="flex items-center justify-between rounded-[4px] border-b border-[#eef2f6] px-3 py-2.5 mb-1 text-[13.5px] font-semibold text-[#175cd3] hover:bg-[#f8fafc]"
+                      >
+                        <span>All Products &amp; Search</span>
+                        <ArrowRight size={14} />
+                      </Link>
+                      {VERTICALS.map((v) => (
+                        <Link
+                          key={v.id}
+                          to={`/products/${v.slug}`}
+                          onClick={() => setOpenMenu(null)}
+                          className="flex items-center justify-between rounded-[4px] px-3 py-2 text-[13.5px] text-[#18202c] hover:bg-[#f8fafc] hover:text-[#175cd3] transition-colors"
+                        >
+                          <span className="font-medium">{v.name}</span>
+                          {v.availability === 'enquiry' && (
+                            <span className="text-[11px] text-[#626e7d]">On enquiry</span>
+                          )}
+                        </Link>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+
+              {/* 4. Global Presence (compact dropdown) */}
+              <li
+                className="relative"
+                onMouseEnter={() => scheduleOpen('global')}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === 'global'}
+                  aria-haspopup="true"
+                  onClick={() => toggleMenu('global')}
+                  className={`inline-flex items-center gap-1 px-3 py-2 text-[14px] whitespace-nowrap transition-colors bg-transparent border-0 cursor-pointer ${
+                    isGlobalActive || openMenu === 'global'
+                      ? 'font-semibold text-[#175cd3]'
+                      : 'font-medium text-[#18202c] hover:text-[#175cd3]'
+                  }`}
+                >
+                  <span>Global Presence</span>
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`transition-transform duration-150 ${
+                      openMenu === 'global' ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {openMenu === 'global' && globalGroup?.children && (
+                    <motion.div
+                      initial={reduced ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                      transition={{ duration: 0.14 }}
+                      className="absolute right-0 top-full mt-1 w-[270px] rounded-[4px] border border-[#e6eaef] bg-white p-2 shadow-[var(--shadow)]"
+                    >
+                      {globalGroup.children.map((child) => (
+                        <Link
+                          key={child.to}
+                          to={child.to}
+                          onClick={() => setOpenMenu(null)}
+                          className="block rounded-[4px] px-3 py-2.5 hover:bg-[#f8fafc] transition-colors group"
+                        >
+                          <span className="block text-[13.5px] font-semibold text-[#0d2238] group-hover:text-[#175cd3]">
+                            {child.label}
+                          </span>
+                          {child.description && (
+                            <span className="block mt-0.5 text-[12px] leading-snug text-[#626e7d]">
+                              {child.description}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+
+              {/* 5. Contact */}
+              <li>
+                <NavLink
+                  to="/contact"
+                  className={({ isActive }) =>
+                    `inline-flex items-center px-3 py-2 text-[14px] whitespace-nowrap transition-colors ${
+                      isActive
+                        ? 'font-semibold text-[#175cd3]'
+                        : 'font-medium text-[#18202c] hover:text-[#175cd3]'
+                    }`
+                  }
+                >
+                  Contact
+                </NavLink>
+              </li>
             </ul>
           </nav>
 
-          {/* Desktop CTA + Mobile Hamburger */}
+          {/* Primary CTA + Mobile Hamburger */}
           <div className="flex items-center gap-3 shrink-0">
-            <Link
-              to="/request-quote"
-              className="hidden sm:inline-flex btn btn--primary btn--sm"
-            >
-              Request a Quote <ArrowRight size={14} />
+            <Link to="/request-quote" className="hidden sm:inline-flex btn btn--primary btn--sm">
+              Request a Quote
             </Link>
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
-              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#e5e9ee] bg-white text-[#171b22] hover:border-[#1765d1] hover:text-[#1765d1] transition-colors cursor-pointer"
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#e6eaef] bg-white text-[#0d2238] hover:border-[#175cd3] transition-colors cursor-pointer"
             >
-              <Menu size={22} />
+              <Menu size={20} />
             </button>
           </div>
         </div>
-
-        {/* Desktop Product Mega Menu */}
-        <AnimatePresence>
-          {megaOpen && (
-            <motion.div
-              onMouseEnter={openMega}
-              onMouseLeave={scheduleCloseMega}
-              initial={reduced ? { opacity: 1 } : { opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.18, ease: [0.22, 0.61, 0.36, 1] }}
-              className="hidden lg:block absolute left-0 right-0 top-full border-t-2 border-t-[#1765d1] border-b border-b-[#e5e9ee] bg-white shadow-[0_24px_48px_-16px_rgba(16,43,70,0.18)]"
-            >
-              <div className="container-corporate py-7 grid grid-cols-12 gap-8">
-                {/* Left: 6 Business Verticals */}
-                <div className="col-span-7 border-r border-[#e5e9ee] pr-8">
-                  <div className="flex items-center justify-between mb-4">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#5c6672]">
-                      Six Business Verticals
-                    </p>
-                    <Link
-                      to="/products"
-                      onClick={() => setMegaOpen(false)}
-                      className="link-arrow text-[13px]"
-                    >
-                      All Products &amp; Search <ArrowRight size={14} />
-                    </Link>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    {VERTICALS.map((v) => (
-                      <Link
-                        key={v.id}
-                        to={`/products/${v.slug}`}
-                        onClick={() => setMegaOpen(false)}
-                        className="group flex items-start gap-3 rounded-[6px] border border-transparent p-2.5 hover:border-[#d7e2ee] hover:bg-[#f6f9fc] transition-colors"
-                      >
-                        <img
-                          src={v.image.src}
-                          alt=""
-                          className="h-12 w-12 shrink-0 rounded-[4px] object-cover"
-                        />
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-[family-name:var(--font-head)] text-[14px] font-bold text-[#171b22] group-hover:text-[#1765d1] truncate">
-                              {v.name}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 text-[12px] leading-[1.45] text-[#5c6672] line-clamp-2">
-                            {v.summary}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right: Featured Active Products */}
-                <div className="col-span-5 flex flex-col justify-between">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#5c6672] mb-4">
-                      Key Published Commodities
-                    </p>
-                    <div className="grid grid-cols-2 gap-2">
-                      {featuredProducts.map((p) => (
-                        <Link
-                          key={p.id}
-                          to={`/products/${p.category}/${p.slug}`}
-                          onClick={() => setMegaOpen(false)}
-                          className="flex items-center gap-2.5 rounded-[4px] px-2.5 py-2 text-[13px] hover:bg-[#eef4f8] transition-colors group"
-                        >
-                          <span className="inline-flex h-6 min-w-[38px] items-center justify-center rounded-[3px] bg-[#e8f0fb] px-1.5 font-[family-name:var(--font-head)] text-[11px] font-extrabold text-[#1765d1]">
-                            {p.code ?? p.shortDescription.slice(0, 3)}
-                          </span>
-                          <span className="truncate font-medium text-[#171b22] group-hover:text-[#1765d1]">
-                            {p.name}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between rounded-[6px] bg-[#eef4f8] px-4 py-3">
-                    <div>
-                      <p className="text-[13px] font-semibold text-[#102b46]">
-                        Need grade availability or CFR/CIF pricing?
-                      </p>
-                      <p className="text-[12px] text-[#5c6672]">
-                        Coordinated directly from our Singapore desk.
-                      </p>
-                    </div>
-                    <Link
-                      to="/request-quote"
-                      onClick={() => setMegaOpen(false)}
-                      className="btn btn--primary btn--sm shrink-0"
-                    >
-                      Request Quote
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
-      {/* Mobile Full-Viewport Slide-Over Drawer (fixed z-[120], immune to parent clipping) */}
+      {/* Clean Mobile Slide-Over Drawer */}
       <AnimatePresence>
         {drawerOpen && (
           <div className="fixed inset-0 z-[120] lg:hidden">
@@ -353,9 +364,9 @@ export function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.18 }}
               onClick={() => setDrawerOpen(false)}
-              className="fixed inset-0 bg-[#0b131d]/55 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-[#0d2238]/40"
             />
             <motion.aside
               ref={drawerPanelRef}
@@ -365,16 +376,16 @@ export function Header() {
               initial={reduced ? { x: 0 } : { x: '100%' }}
               animate={{ x: 0 }}
               exit={reduced ? { x: 0 } : { x: '100%' }}
-              transition={{ duration: 0.28, ease: [0.22, 0.61, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 flex w-[min(370px,88vw)] flex-col bg-white shadow-2xl overflow-y-auto"
+              transition={{ duration: 0.24, ease: [0.22, 0.61, 0.36, 1] }}
+              className="fixed top-0 right-0 bottom-0 flex w-[min(360px,88vw)] flex-col bg-white border-l border-[#e6eaef] overflow-y-auto"
             >
-              <div className="flex items-center justify-between border-b border-[#e5e9ee] px-5 py-4">
+              <div className="flex items-center justify-between border-b border-[#e6eaef] px-5 h-[72px]">
                 <BrandLogo onClick={() => setDrawerOpen(false)} />
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close navigation menu"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#e5e9ee] text-[#171b22] cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#e6eaef] text-[#0d2238] cursor-pointer"
                 >
                   <X size={20} />
                 </button>
@@ -382,16 +393,16 @@ export function Header() {
 
               <nav aria-label="Mobile navigation" className="flex-1">
                 <ul className="list-none m-0 p-0">
-                  <li className="border-b border-[#e5e9ee]">
+                  <li className="border-b border-[#e6eaef]">
                     <NavLink
                       to="/"
                       end
                       onClick={() => setDrawerOpen(false)}
                       className={({ isActive }) =>
-                        `block px-5 py-3.5 font-[family-name:var(--font-head)] text-[15.5px] font-bold transition-colors ${
+                        `block px-5 py-3.5 text-[15px] font-semibold transition-colors ${
                           isActive
-                            ? 'border-l-[3px] border-l-[#1765d1] bg-[#f4f8fd] text-[#1765d1]'
-                            : 'text-[#171b22] hover:bg-[#f9fbfd]'
+                            ? 'border-l-[3px] border-l-[#175cd3] bg-[#f8fafc] text-[#175cd3]'
+                            : 'text-[#0d2238]'
                         }`
                       }
                     >
@@ -399,82 +410,150 @@ export function Header() {
                     </NavLink>
                   </li>
 
-                  {PRIMARY_NAV.map((item) =>
-                    item.to === '/products' ? (
-                      <li key={item.to} className="border-b border-[#e5e9ee]">
-                        <button
-                          type="button"
-                          aria-expanded={mobileProductsOpen}
-                          onClick={() => setMobileProductsOpen((s) => !s)}
-                          className={`flex w-full items-center justify-between px-5 py-3.5 font-[family-name:var(--font-head)] text-[15.5px] font-bold bg-transparent border-0 cursor-pointer text-left ${
-                            isProductsActive ? 'text-[#1765d1]' : 'text-[#171b22]'
-                          }`}
-                        >
-                          <span>Products</span>
-                          <ChevronDown
-                            size={18}
-                            className={`transition-transform duration-200 ${
-                              mobileProductsOpen ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </button>
-                        {mobileProductsOpen && (
-                          <ul className="list-none m-0 bg-[#f6f9fc] py-1.5 border-t border-[#e5e9ee]">
-                            <li>
-                              <Link
-                                to="/products"
-                                onClick={() => setDrawerOpen(false)}
-                                className="block px-8 py-2.5 text-[14px] font-semibold text-[#1765d1]"
-                              >
-                                All Products &amp; Search
-                              </Link>
-                            </li>
-                            {VERTICALS.map((v) => (
-                              <li key={v.id}>
-                                <Link
-                                  to={`/products/${v.slug}`}
-                                  onClick={() => setDrawerOpen(false)}
-                                  className="block px-8 py-2.5 text-[14px] text-[#39424e] hover:text-[#1765d1]"
-                                >
-                                  {v.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    ) : (
-                      <li key={item.to} className="border-b border-[#e5e9ee]">
-                        <NavLink
-                          to={item.to}
-                          onClick={() => setDrawerOpen(false)}
-                          className={({ isActive }) =>
-                            `block px-5 py-3.5 font-[family-name:var(--font-head)] text-[15.5px] font-bold transition-colors ${
-                              isActive
-                                ? 'border-l-[3px] border-l-[#1765d1] bg-[#f4f8fd] text-[#1765d1]'
-                                : 'text-[#171b22] hover:bg-[#f9fbfd]'
-                            }`
-                          }
-                        >
-                          {item.label}
-                        </NavLink>
-                      </li>
-                    ),
-                  )}
+                  {/* About Us Accordion */}
+                  <li className="border-b border-[#e6eaef]">
+                    <button
+                      type="button"
+                      aria-expanded={mobileSection === 'about'}
+                      onClick={() => setMobileSection((s) => (s === 'about' ? null : 'about'))}
+                      className={`flex w-full items-center justify-between px-5 py-3.5 text-[15px] font-semibold bg-transparent border-0 cursor-pointer text-left ${
+                        isAboutActive ? 'text-[#175cd3]' : 'text-[#0d2238]'
+                      }`}
+                    >
+                      <span>About Us</span>
+                      <ChevronDown
+                        size={17}
+                        className={`transition-transform duration-150 ${
+                          mobileSection === 'about' ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {mobileSection === 'about' && aboutGroup?.children && (
+                      <ul className="list-none m-0 bg-[#f8fafc] py-1.5 border-t border-[#e6eaef]">
+                        {aboutGroup.children.map((c) => (
+                          <li key={c.to}>
+                            <Link
+                              to={c.to}
+                              onClick={() => setDrawerOpen(false)}
+                              className="block px-8 py-2.5 text-[14px] text-[#434e5c] hover:text-[#175cd3]"
+                            >
+                              {c.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+
+                  {/* Products Accordion */}
+                  <li className="border-b border-[#e6eaef]">
+                    <button
+                      type="button"
+                      aria-expanded={mobileSection === 'products'}
+                      onClick={() => setMobileSection((s) => (s === 'products' ? null : 'products'))}
+                      className={`flex w-full items-center justify-between px-5 py-3.5 text-[15px] font-semibold bg-transparent border-0 cursor-pointer text-left ${
+                        isProductsActive ? 'text-[#175cd3]' : 'text-[#0d2238]'
+                      }`}
+                    >
+                      <span>Products</span>
+                      <ChevronDown
+                        size={17}
+                        className={`transition-transform duration-150 ${
+                          mobileSection === 'products' ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {mobileSection === 'products' && (
+                      <ul className="list-none m-0 bg-[#f8fafc] py-1.5 border-t border-[#e6eaef]">
+                        <li>
+                          <Link
+                            to="/products"
+                            onClick={() => setDrawerOpen(false)}
+                            className="block px-8 py-2.5 text-[14px] font-semibold text-[#175cd3]"
+                          >
+                            All Products &amp; Search
+                          </Link>
+                        </li>
+                        {VERTICALS.map((v) => (
+                          <li key={v.id}>
+                            <Link
+                              to={`/products/${v.slug}`}
+                              onClick={() => setDrawerOpen(false)}
+                              className="block px-8 py-2.5 text-[14px] text-[#434e5c] hover:text-[#175cd3]"
+                            >
+                              {v.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+
+                  {/* Global Presence Accordion */}
+                  <li className="border-b border-[#e6eaef]">
+                    <button
+                      type="button"
+                      aria-expanded={mobileSection === 'global'}
+                      onClick={() => setMobileSection((s) => (s === 'global' ? null : 'global'))}
+                      className={`flex w-full items-center justify-between px-5 py-3.5 text-[15px] font-semibold bg-transparent border-0 cursor-pointer text-left ${
+                        isGlobalActive ? 'text-[#175cd3]' : 'text-[#0d2238]'
+                      }`}
+                    >
+                      <span>Global Presence</span>
+                      <ChevronDown
+                        size={17}
+                        className={`transition-transform duration-150 ${
+                          mobileSection === 'global' ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {mobileSection === 'global' && globalGroup?.children && (
+                      <ul className="list-none m-0 bg-[#f8fafc] py-1.5 border-t border-[#e6eaef]">
+                        {globalGroup.children.map((c) => (
+                          <li key={c.to}>
+                            <Link
+                              to={c.to}
+                              onClick={() => setDrawerOpen(false)}
+                              className="block px-8 py-2.5 text-[14px] text-[#434e5c] hover:text-[#175cd3]"
+                            >
+                              {c.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+
+                  {/* Contact */}
+                  <li className="border-b border-[#e6eaef]">
+                    <NavLink
+                      to="/contact"
+                      onClick={() => setDrawerOpen(false)}
+                      className={({ isActive }) =>
+                        `block px-5 py-3.5 text-[15px] font-semibold transition-colors ${
+                          isActive
+                            ? 'border-l-[3px] border-l-[#175cd3] bg-[#f8fafc] text-[#175cd3]'
+                            : 'text-[#0d2238]'
+                        }`
+                      }
+                    >
+                      Contact
+                    </NavLink>
+                  </li>
                 </ul>
               </nav>
 
-              <div className="border-t border-[#e5e9ee] bg-[#f6f9fc] p-5 flex flex-col gap-3">
+              <div className="border-t border-[#e6eaef] bg-[#f8fafc] p-5 flex flex-col gap-3">
                 <Link
                   to="/request-quote"
                   onClick={() => setDrawerOpen(false)}
                   className="btn btn--primary w-full"
                 >
-                  Request a Quote <ArrowRight size={16} />
+                  Request a Quote <ArrowRight size={15} />
                 </Link>
                 <a
                   href={COMPANY.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 py-2 text-[14px] font-semibold text-[#102b46]"
+                  className="inline-flex items-center justify-center gap-2 py-2 text-[14px] font-semibold text-[#0d2238]"
                 >
                   <Phone size={15} aria-hidden="true" />
                   {COMPANY.phone}

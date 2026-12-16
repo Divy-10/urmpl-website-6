@@ -47,12 +47,26 @@ export const BRAND = {
 };
 
 export const PRIMARY_NAV: NavItem[] = [
-  { label: 'About Us', to: '/about' },
+  { label: 'Home', to: '/' },
+  {
+    label: 'About Us',
+    to: '/about',
+    children: [
+      { label: 'Company Overview', to: '/about', description: 'Singapore trading house established in 2006' },
+      { label: 'How We Work', to: '/how-we-work', description: 'Five-stage sourcing and execution workflow' },
+      { label: 'Industries Served', to: '/industries', description: 'Nine downstream manufacturing sectors' },
+      { label: 'Careers', to: '/careers', description: 'Working with our Singapore desk' },
+    ],
+  },
   { label: 'Products', to: '/products' },
-  { label: 'Industries', to: '/industries' },
-  { label: 'Global Network', to: '/global-network' },
-  { label: 'How We Work', to: '/how-we-work' },
-  { label: 'Insights', to: '/insights' },
+  {
+    label: 'Global Presence',
+    to: '/global-network',
+    children: [
+      { label: 'Global Network & Map', to: '/global-network', description: '5 regions & 11 markets coordinated from Singapore' },
+      { label: 'Insights & Trade Notes', to: '/insights', description: 'Practical guidance on indenting & documentation' },
+    ],
+  },
   { label: 'Contact', to: '/contact' },
 ];
 

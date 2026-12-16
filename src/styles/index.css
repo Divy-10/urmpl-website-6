@@ -1,28 +1,29 @@
 @import "tailwindcss";
 
 /* ============================================================
-   URMPL Demo 6 — Refined Corporate Design System
-   Foundation: Demo 5 clean minimalism + Demo 1/4 architectural structure
+   URMPL Demo 6 — Minimal Institutional Corporate Design System
+   Palette: Crisp White (#ffffff), Quiet Paper (#f8fafc),
+            Institutional Navy (#0d2238), Cobalt Accent (#175cd3)
    ============================================================ */
 :root {
-  --blue: #1765d1;
-  --blue-600: #1257b8;
-  --blue-50: #e8f0fb;
+  --blue: #175cd3;
+  --blue-600: #124ab0;
+  --blue-50: #eef4fc;
   --sky-400: #3ba4f2;
   --sky-300: #9fd3fa;
 
-  --navy: #102b46;
-  --navy-900: #0b1f35;
-  --navy-950: #081525;
+  --navy: #0d2238;
+  --navy-900: #09192b;
+  --navy-950: #06111e;
 
-  --text: #171b22;
-  --text-secondary: #39424e;
-  --muted: #5c6672;
+  --text: #18202c;
+  --text-secondary: #434e5c;
+  --muted: #626e7d;
   --white: #ffffff;
-  --section: #eef4f8;
-  --mist: #f6f9fc;
-  --border: #e5e9ee;
-  --border-strong: #cdd6e0;
+  --section: #f8fafc;
+  --mist: #f3f6f9;
+  --border: #e6eaef;
+  --border-strong: #cfd7e2;
 
   --danger: #b42318;
   --ok: #1a7f4b;
@@ -31,15 +32,15 @@
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --radius-sm: 4px;
-  --radius: 6px;
-  --radius-lg: 8px;
+  --radius: 4px;
+  --radius-lg: 6px;
 
-  --shadow-sm: 0 1px 2px rgba(16, 43, 70, 0.06);
-  --shadow: 0 12px 32px -12px rgba(16, 43, 70, 0.16);
+  --shadow-sm: 0 1px 2px rgba(13, 34, 56, 0.04);
+  --shadow: 0 8px 24px -12px rgba(13, 34, 56, 0.12);
 
-  --container: 1200px;
+  --container: 1180px;
   --gutter: 24px;
-  --section-y: 88px;
+  --section-y: 80px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -76,29 +77,30 @@
   h3,
   h4 {
     font-family: var(--font-head);
-    color: var(--text);
+    color: var(--navy);
     margin: 0;
-    line-height: 1.18;
-    letter-spacing: -0.015em;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   h1 {
-    font-size: clamp(28px, 3.6vw, 46px);
-    font-weight: 800;
-    line-height: 1.14;
-    letter-spacing: -0.02em;
+    font-size: clamp(30px, 3.3vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
   }
 
   h2 {
-    font-size: clamp(24px, 2.7vw, 35px);
-    font-weight: 800;
-    line-height: 1.2;
+    font-size: clamp(23px, 2.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.22;
   }
 
   h3 {
-    font-size: 19px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
   }
 
   p {
@@ -134,7 +136,7 @@
   }
 
   .section-pad--tight {
-    padding: 64px 0;
+    padding: 56px 0;
   }
 
   .tabular {
@@ -157,14 +159,14 @@
     top: 12px;
   }
 
-  /* ---------- Buttons ---------- */
+  /* ---------- Restraint Buttons ---------- */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 46px;
-    padding: 0 24px;
+    height: 44px;
+    padding: 0 22px;
     border-radius: var(--radius-sm);
     font-family: var(--font-body);
     font-size: 14px;
@@ -172,11 +174,9 @@
     border: 1px solid transparent;
     cursor: pointer;
     transition:
-      background-color 0.22s var(--ease),
-      color 0.22s var(--ease),
-      border-color 0.22s var(--ease),
-      transform 0.22s var(--ease),
-      box-shadow 0.22s var(--ease);
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
     white-space: nowrap;
   }
   .btn--sm {
@@ -185,10 +185,10 @@
     font-size: 13.5px;
   }
   .btn svg {
-    transition: transform 0.22s var(--ease);
+    transition: transform 0.2s var(--ease);
   }
   .btn:hover svg {
-    transform: translateX(3px);
+    transform: translateX(2px);
   }
   .btn:active {
     transform: translateY(1px);
@@ -199,7 +199,6 @@
   }
   .btn--primary:hover {
     background: var(--blue-600);
-    box-shadow: 0 10px 22px -10px rgba(23, 101, 209, 0.55);
   }
   .btn--navy {
     background: var(--navy);
@@ -207,17 +206,15 @@
   }
   .btn--navy:hover {
     background: var(--navy-900);
-    box-shadow: 0 10px 22px -10px rgba(16, 43, 70, 0.45);
   }
   .btn--outline {
-    background: rgba(255, 255, 255, 0.94);
+    background: #ffffff;
     color: var(--navy);
     border-color: var(--border-strong);
   }
   .btn--outline:hover {
     border-color: var(--navy);
-    background: #fff;
-    color: var(--navy);
+    background: #ffffff;
   }
   .btn--ghost-light {
     background: transparent;
@@ -229,24 +226,24 @@
     color: var(--navy);
   }
 
-  /* ---------- Eyebrow ---------- */
+  /* ---------- Minimal Eyebrow ---------- */
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     font-family: var(--font-head);
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11.5px;
+    font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--blue);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .eyebrow--light {
     color: var(--sky-300);
   }
 
-  /* ---------- Link Arrow ---------- */
+  /* ---------- Understated Text Link ---------- */
   .link-arrow {
     display: inline-flex;
     align-items: center;
@@ -254,41 +251,35 @@
     color: var(--blue);
     font-weight: 600;
     font-size: 14px;
-    transition: color 0.2s var(--ease);
+    transition: color 0.18s var(--ease);
+  }
+  .link-arrow:hover {
+    color: var(--blue-600);
   }
   .link-arrow svg {
-    transition: transform 0.22s var(--ease);
+    transition: transform 0.18s var(--ease);
   }
   .link-arrow:hover svg {
     transform: translateX(3px);
   }
 }
 
-/* ---------- Hero subtle Ken Burns ---------- */
-@keyframes heroZoom {
-  from {
-    transform: scale(1.06);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-.hero-zoom {
-  animation: heroZoom 14s var(--ease) both;
-}
-
-/* ---------- Trade Map animations ---------- */
+/* ---------- Trade Map (Clean Light + Optional Dark Modes) ---------- */
 .trade-map__lane {
   fill: none;
-  stroke: var(--sky-400);
-  stroke-width: 1.5;
-  stroke-opacity: 0.42;
+  stroke: var(--blue);
+  stroke-width: 1.35;
+  stroke-opacity: 0.36;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   transition:
-    stroke-dashoffset 1.2s var(--ease) calc(var(--i, 0) * 65ms),
-    stroke-opacity 0.25s ease,
-    stroke-width 0.25s ease;
+    stroke-dashoffset 0.95s var(--ease) calc(var(--i, 0) * 50ms),
+    stroke-opacity 0.22s ease,
+    stroke-width 0.22s ease;
+}
+.trade-map--dark .trade-map__lane {
+  stroke: var(--sky-400);
+  stroke-opacity: 0.42;
 }
 .trade-map.is-drawn .trade-map__lane {
   stroke-dashoffset: 0;
@@ -297,95 +288,41 @@
   stroke-opacity: 0.1;
 }
 .trade-map__lane.is-hot {
+  stroke: var(--blue);
+  stroke-opacity: 0.92;
+  stroke-width: 2;
+}
+.trade-map--dark .trade-map__lane.is-hot {
   stroke: #7bc7ff;
   stroke-opacity: 0.95;
-  stroke-width: 2.2;
 }
 .trade-map__pulse {
   fill: none;
-  stroke: var(--sky-400);
-  stroke-width: 1.5;
+  stroke: var(--blue);
+  stroke-width: 1.4;
   transform-box: fill-box;
   transform-origin: center;
-  animation: hubPulse 2.8s var(--ease) infinite;
+  animation: hubPulse 3s var(--ease) infinite;
+}
+.trade-map--dark .trade-map__pulse {
+  stroke: var(--sky-400);
 }
 @keyframes hubPulse {
   0% {
     transform: scale(1);
-    opacity: 0.75;
+    opacity: 0.65;
   }
   100% {
-    transform: scale(4.2);
+    transform: scale(3.6);
     opacity: 0;
   }
-}
-
-/* ---------- Experience circular graphic ---------- */
-.exp-graphic {
-  position: relative;
-  width: min(256px, 100%);
-  aspect-ratio: 1;
-  margin: 0 auto;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-.exp-graphic__arc {
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  border-top-color: var(--blue);
-  border-right-color: var(--blue);
-  transform: rotate(-35deg);
-  transition: transform 0.9s var(--ease);
-}
-.exp-graphic:hover .exp-graphic__arc {
-  transform: rotate(20deg);
-}
-.exp-graphic__disc {
-  width: 78%;
-  height: 78%;
-  border-radius: 50%;
-  background: var(--white);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 16px;
-}
-.exp-graphic__value {
-  font-family: var(--font-head);
-  font-size: 42px;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--blue);
-  font-variant-numeric: tabular-nums;
-}
-.exp-graphic__label {
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--navy);
-}
-.exp-graphic__sub {
-  margin-top: 3px;
-  font-size: 12.5px;
-  color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .hero-zoom,
-  .trade-map__pulse,
-  .voyage__beacon {
+  .trade-map__pulse {
     animation: none !important;
   }
   .trade-map__lane {
@@ -394,214 +331,19 @@
   }
 }
 
-/* ---------- Container Voyage (How We Work animation from Demo 1) ---------- */
-.voyage {
-  position: relative;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  background: radial-gradient(120% 80% at 70% 100%, #0f2c52, #06142a 70%);
-  color: rgb(255 255 255 / 0.8);
-}
-.voyage--hero {
-  border-top: 0;
-}
-.voyage--pinned {
-  height: 360vh;
-}
-.voyage__sticky {
-  display: grid;
-  grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.38fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 60px);
-  max-width: var(--container);
-  margin-inline: auto;
-  padding: 72px var(--gutter);
-}
-.voyage--pinned .voyage__sticky {
-  position: sticky;
-  top: 0;
-  min-height: 100vh;
-  padding-block: 88px 36px;
-}
-.voyage__title {
-  font-family: var(--font-head);
-  font-size: clamp(26px, 2.7vw, 38px);
-  font-weight: 800;
-  line-height: 1.15;
-  color: #ffffff;
-}
-.voyage__lead {
-  margin: 14px 0 22px;
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.78);
-}
-.voyage__steps {
-  display: grid;
-  gap: 2px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.voyage__steps li {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  transition: opacity 0.45s var(--ease);
-}
-.voyage__step-btn {
-  display: grid;
-  grid-template-columns: 38px 1fr;
-  gap: 14px;
-  width: 100%;
-  padding: 11px 0;
-  background: transparent;
-  border: 0;
-  text-align: left;
-  cursor: pointer;
-}
-.voyage__num {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 22px;
-  margin-top: 2px;
-  border-radius: 3px;
-  font-family: var(--font-head);
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #ffffff;
-  font-variant-numeric: tabular-nums;
-}
-.voyage__step-title {
-  display: block;
-  font-family: var(--font-head);
-  font-size: 15.5px;
-  font-weight: 700;
-  color: #ffffff;
-}
-.voyage__step-text {
-  display: block;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.78);
-  margin-top: 3px;
-}
-.voyage--pinned .voyage__steps li {
-  opacity: 0.42;
-}
-.voyage--pinned .voyage__steps li.is-done {
-  opacity: 0.68;
-}
-.voyage--pinned .voyage__steps li.is-active {
-  opacity: 1;
-}
-.voyage--pinned .voyage__step-text {
-  display: grid;
-  grid-template-rows: 0fr;
-  overflow: hidden;
-  margin-top: 0;
-  transition: grid-template-rows 0.45s var(--ease);
-}
-.voyage--pinned .voyage__step-text > span {
-  min-height: 0;
-  overflow: hidden;
-  padding-top: 4px;
-}
-.voyage--pinned li.is-active .voyage__step-text {
-  grid-template-rows: 1fr;
-}
-.voyage__stage {
-  position: relative;
-}
-.voyage__svg {
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-  border-radius: 6px;
-}
-.voyage__box,
-.voyage__trolley,
-.voyage__ship {
-  transform-box: view-box;
-  will-change: transform;
-}
-.voyage__box-num {
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: 14px;
-  fill: #ffffff;
-}
-.voyage__box-label {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  fill: rgba(255, 255, 255, 0.94);
-}
-.voyage__cable {
-  stroke: #dfe6ee;
-  stroke-width: 1.5;
-}
-.voyage__lane {
-  fill: none;
-  stroke: #3ba4f2;
-  stroke-width: 2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.voyage--pinned .voyage__lane {
-  stroke-dashoffset: 1;
-}
-.voyage__caption {
-  margin-top: 10px;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.54);
-}
-.voyage__progress {
-  position: relative;
-  height: 2px;
-  margin-top: 12px;
-  background: rgba(255, 255, 255, 0.14);
-}
-.voyage__progress span {
-  position: absolute;
-  inset: 0;
-  background: #3ba4f2;
-  transform-origin: left;
-  transform: scaleX(var(--p, 0));
-}
-@media (prefers-reduced-motion: no-preference) {
-  .voyage__beacon {
-    animation: voyageBlink 1.6s steps(2, jump-none) infinite;
-  }
-  @keyframes voyageBlink {
-    50% {
-      opacity: 0.2;
-    }
-  }
-}
-@media (max-width: 959px) {
-  .voyage__sticky {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 56px var(--gutter);
-  }
-  .voyage__stage {
-    order: -1;
-  }
-}
-
 @media (max-width: 1024px) {
   :root {
-    --section-y: 72px;
+    --section-y: 64px;
   }
 }
 
 @media (max-width: 640px) {
   :root {
-    --section-y: 56px;
+    --section-y: 52px;
     --gutter: 20px;
   }
 }
 
 [id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 88px;
 }

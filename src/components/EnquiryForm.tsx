@@ -211,10 +211,10 @@ export function EnquiryForm({
   );
 
   const inputClass = (hasErr: boolean) =>
-    `w-full rounded-[4px] border px-3.5 py-2.5 text-[14.5px] text-[#171b22] bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#1765d1]/20 ${
+    `w-full rounded-[4px] border px-3.5 py-2.5 text-[14.5px] text-[#18202c] bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#175cd3]/20 ${
       hasErr
         ? 'border-[#b42318] focus:border-[#b42318]'
-        : 'border-[#cdd6e0] focus:border-[#1765d1]'
+        : 'border-[#cfd7e2] focus:border-[#175cd3]'
     }`;
 
   return (
@@ -222,14 +222,14 @@ export function EnquiryForm({
       {/* Honest Demo-Mode Banner */}
       <div
         role="note"
-        className="flex items-start gap-3 rounded-[6px] border border-[#c7dff7] bg-[#eef4f8] px-4 py-3.5 text-[13.5px] text-[#102b46]"
+        className="flex items-start gap-3 rounded-[4px] border border-[#e6eaef] bg-[#f8fafc] px-4 py-3.5 text-[13.5px] text-[#0d2238]"
       >
-        <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#1765d1]" />
+        <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#175cd3]" />
         <p>
           <strong>Presentation demo mode.</strong> This form validates your requirement and prepares
           a CRM-structured enquiry payload, but does not transmit, email, or store data in this
           preview environment. To reach URMPL directly, call{' '}
-          <a href={COMPANY.phoneHref} className="font-semibold text-[#1765d1] underline">
+          <a href={COMPANY.phoneHref} className="font-semibold text-[#175cd3] underline">
             {COMPANY.phone}
           </a>
           .
@@ -238,18 +238,18 @@ export function EnquiryForm({
 
       {/* Selected Product Banner (when auto-populated from product page or slider) */}
       {activeSelectedProduct && isRfq && (
-        <div className="flex items-center justify-between gap-4 rounded-[6px] border border-[#b8d3f2] bg-[#e8f0fb]/60 p-4">
+        <div className="flex items-center justify-between gap-4 rounded-[4px] border border-[#cfd7e2] bg-[#f8fafc] p-4">
           <div className="flex items-center gap-3.5">
             <img
               src={activeSelectedProduct.image.src}
               alt=""
-              className="h-12 w-12 rounded-[4px] object-cover shrink-0"
+              className="h-12 w-12 rounded-[4px] object-cover shrink-0 border border-[#e6eaef]"
             />
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#1765d1]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#175cd3]">
                 Selected Commodity
               </p>
-              <p className="font-[family-name:var(--font-head)] text-[15px] font-bold text-[#102b46]">
+              <p className="font-[family-name:var(--font-head)] text-[15px] font-bold text-[#0d2238]">
                 {activeSelectedProduct.code ? `${activeSelectedProduct.code} — ` : ''}
                 {activeSelectedProduct.name}
               </p>
@@ -257,7 +257,7 @@ export function EnquiryForm({
           </div>
           <Link
             to={`/products/${activeSelectedProduct.category}/${activeSelectedProduct.slug}`}
-            className="text-[13px] font-semibold text-[#1765d1] hover:underline shrink-0"
+            className="text-[13px] font-semibold text-[#175cd3] hover:underline shrink-0"
           >
             View specs
           </Link>
@@ -348,8 +348,8 @@ export function EnquiryForm({
 
         {/* Product & Shipment Requirement Section (for RFQ) */}
         {isRfq && (
-          <fieldset className="space-y-4 rounded-[6px] border border-[#e5e9ee] bg-white p-5 md:p-6">
-            <legend className="px-1.5 font-[family-name:var(--font-head)] text-[13px] font-bold uppercase tracking-[0.1em] text-[#102b46]">
+          <fieldset className="space-y-4 rounded-[4px] border border-[#e6eaef] bg-white p-5 md:p-6">
+            <legend className="px-1.5 font-[family-name:var(--font-head)] text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0d2238]">
               1 · Material &amp; Shipment Requirement
             </legend>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -499,8 +499,8 @@ export function EnquiryForm({
         )}
 
         {/* Contact Details */}
-        <fieldset className="space-y-4 rounded-[6px] border border-[#e5e9ee] bg-white p-5 md:p-6">
-          <legend className="px-1.5 font-[family-name:var(--font-head)] text-[13px] font-bold uppercase tracking-[0.1em] text-[#102b46]">
+        <fieldset className="space-y-4 rounded-[4px] border border-[#e6eaef] bg-white p-5 md:p-6">
+          <legend className="px-1.5 font-[family-name:var(--font-head)] text-[12px] font-semibold uppercase tracking-[0.1em] text-[#0d2238]">
             {isRfq ? '2 · Company & Contact Details' : 'Your Contact Details'}
           </legend>
 
